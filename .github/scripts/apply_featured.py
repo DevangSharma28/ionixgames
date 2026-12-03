@@ -23,7 +23,7 @@ GAMES = {
         crazygames=None, status='Live on Google Play', tag='New &amp; Live',
         blurb='Run the docks — load cargo, upgrade ships, and grow a small harbor into a global port empire. Free to play.',
         hook='Run the docks — grow a small harbor into a global port empire!',
-        alt='Port Empire Cargo Tycoon — a busy container port with cranes, trains and cargo ships'),
+        alt='Port Empire Cargo Tycoon — an aerial view of a busy port with cranes and cargo ships'),
     'juice-king-tycoon': dict(
         name='Juice King Tycoon', play='com.ionixgames.juicekingtycoon', logo=(520, 260),
         crazygames=None, status='Live on Google Play', tag='Live',

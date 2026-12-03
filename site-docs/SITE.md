@@ -563,6 +563,13 @@ A typo in the name fails the deploy and leaves the live site unchanged. Check th
 - **3D port:** a "Tap the port!" hint appears above the model shortly after it loads. Each tap pops coins and starts a brief "rush hour" where ships, cranes and trains speed up.
 - **Quality check:** `.github/workflows/quality.yml` runs Lighthouse on five live pages after every deploy. It never blocks a deploy. A red check in the **Actions** tab means a score fell below the bar in `.github/lighthouse/lighthouserc.json` (accessibility and SEO 95, performance 80 as a warning). Reports are attached to each run.
 
+## 14g. New game art (3 Dec 2026)
+
+- **Port Empire:** banner/card background is the logo-free aerial view (`Art without logo/PortLandArt2.png`); icon from `MainGameIcon.png`. The gallery is a swipeable strip of all 8 branded pieces (`Games/web/port-empire-cargo-tycoon-land-1..4.webp`, `-port-1..4.webp`).
+- **Idle Bakery Cafe:** icon from `mainIcon.png`; gallery shows `LandscapeGAMES.png` and `PortraitGAMES.png`. The banner keeps the previous background: the new landscape has the logo painted on the right and the chef on the left, where the site's own logo and text sit. **A logo-free version of the new Bakery landscape** would let it replace the banner too.
+- **Every gallery picture opens big** on tap (arrows, swipe, Esc to close).
+- Art painted with a logo should only go in galleries; banners and cards add their own logo on top. Banner backgrounds need logo-free 16:9 art.
+
 ## 15. Issues and to-dos found
 
 **Update 17 November 2026** — fixed:

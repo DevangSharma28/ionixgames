@@ -106,7 +106,7 @@
     })();
 
     /* ---------- Image placeholders: shimmer until a lazy image arrives, then fade it in ---------- */
-    document.querySelectorAll('.ix-card-art, .game-art, .ix-shot, .ix-kit-art').forEach(function (box) {
+    document.querySelectorAll('.ix-card-art, .game-art, .ix-shot, .ix-kit-art, .ix-reel-item').forEach(function (box) {
         var img = box.querySelector('img');
         if (!img || (img.complete && img.naturalWidth)) return;
         box.classList.add('ix-loading');
@@ -115,6 +115,69 @@
         img.addEventListener('load', done, { once: true });
         img.addEventListener('error', done, { once: true });
     });
+
+    /* ---------- Art reel: arrow buttons scroll the strip ---------- */
+    document.querySelectorAll('[data-reel]').forEach(function (reel) {
+        var track = reel.querySelector('.ix-reel-track');
+        var prev = reel.querySelector('.prev'), next = reel.querySelector('.next');
+        function edges() {
+            prev.disabled = track.scrollLeft < 8;
+            next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 8;
+        }
+        [prev, next].forEach(function (b) {
+            b.addEventListener('click', function () {
+                track.scrollBy({ left: +b.dataset.dir * track.clientWidth * 0.8, behavior: REDUCED ? 'auto' : 'smooth' });
+            });
+        });
+        track.addEventListener('scroll', edges, { passive: true });
+        window.addEventListener('resize', edges);
+        edges();
+    });
+
+    /* ---------- Lightbox: tap any gallery picture to see it big ---------- */
+    (function () {
+        var items = [].slice.call(document.querySelectorAll('.ix-reel-item'));
+        if (!items.length || typeof HTMLDialogElement !== 'function') return;
+        var dlg = document.createElement('dialog');
+        dlg.className = 'ix-lightbox';
+        dlg.setAttribute('aria-label', 'Art viewer');
+        dlg.innerHTML = '<figure><img alt=""><figcaption></figcaption></figure>' +
+            '<button type="button" class="ix-lb-close" aria-label="Close">×</button>' +
+            '<button type="button" class="ix-lb-nav prev" aria-label="Previous picture">‹</button>' +
+            '<button type="button" class="ix-lb-nav next" aria-label="Next picture">›</button>';
+        document.body.appendChild(dlg);
+        var img = dlg.querySelector('img'), cap = dlg.querySelector('figcaption'), at = 0;
+
+        function show(i) {
+            at = (i + items.length) % items.length;
+            var src = items[at].querySelector('img');
+            img.src = items[at].dataset.full;
+            img.alt = src.alt;
+            var t = src.alt.replace(/^[^—]*—\s*/, '');
+            cap.textContent = t.charAt(0).toUpperCase() + t.slice(1);
+        }
+        items.forEach(function (b, i) {
+            b.setAttribute('aria-label', 'View larger: ' + b.querySelector('img').alt);
+            b.addEventListener('click', function () { show(i); dlg.showModal(); });
+        });
+        dlg.querySelector('.ix-lb-close').addEventListener('click', function () { dlg.close(); });
+        dlg.querySelector('.prev').addEventListener('click', function () { show(at - 1); });
+        dlg.querySelector('.next').addEventListener('click', function () { show(at + 1); });
+        // Click on the dark backdrop closes
+        dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+        dlg.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowLeft') show(at - 1);
+            if (e.key === 'ArrowRight') show(at + 1);
+        });
+        // Swipe on phones
+        var x0 = null;
+        dlg.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+        dlg.addEventListener('touchend', function (e) {
+            if (x0 === null) return;
+            var dx = e.changedTouches[0].clientX - x0; x0 = null;
+            if (Math.abs(dx) > 50) show(at + (dx < 0 ? 1 : -1));
+        });
+    })();
 
     /* ---------- Game pages: sticky "Play" bar on phones ---------- */
     (function () {

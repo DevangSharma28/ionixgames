@@ -33,7 +33,13 @@ kit port-empire-cargo-tycoon \
     "port-empire-portrait-1.png=Games/Port Empire Cargo Tycoon/PortPortraitArt01.png" \
     "port-empire-portrait-2.png=Games/Port Empire Cargo Tycoon/PortPortraitArt02.png" \
     "port-empire-portrait-3.png=Games/Port Empire Cargo Tycoon/PortPortraitArt03.png" \
-    "port-empire-portrait-4.png=Games/Port Empire Cargo Tycoon/PortPortraitArt04.png"
+    "port-empire-portrait-4.png=Games/Port Empire Cargo Tycoon/PortPortraitArt04.png" \
+    "port-empire-clean-landscape-1.png=Games/Port Empire Cargo Tycoon/Art without logo/PortLandArt1.png" \
+    "port-empire-clean-landscape-2.png=Games/Port Empire Cargo Tycoon/Art without logo/PortLandArt2.png" \
+    "port-empire-clean-landscape-3.png=Games/Port Empire Cargo Tycoon/Art without logo/PortLandArt3.png" \
+    "port-empire-clean-portrait-1.png=Games/Port Empire Cargo Tycoon/Art without logo/PortPortArt1.png" \
+    "port-empire-clean-portrait-2.png=Games/Port Empire Cargo Tycoon/Art without logo/PortPortArt2.png" \
+    "port-empire-clean-portrait-3.png=Games/Port Empire Cargo Tycoon/Art without logo/PortPortArt3.png"
 
 kit juice-king-tycoon \
     "juice-king-logo.png=Games/JuiceKingTycoon/Juice King Tycoon Logo(1).png" \

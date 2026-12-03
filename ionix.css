@@ -3128,3 +3128,132 @@ img.ix-fade.ix-in { opacity: 1; }
     .ix-sound-btn, .ix-theme-btn { width: 38px; height: 38px; }
 
 }
+
+/* ===========================================================
+   ART REEL + LIGHTBOX (game pages)
+=========================================================== */
+
+.ix-reel { position: relative; }
+
+.ix-reel-track {
+
+    display: flex;
+    gap: 18px;
+    margin: 0;
+    padding: 6px 4px 18px;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 4px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--violet) transparent;
+
+}
+
+.ix-reel-track:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 20px; }
+.ix-reel-track li { flex: none; scroll-snap-align: start; }
+
+.ix-reel-item {
+
+    display: block;
+    padding: 0;
+    height: clamp(260px, 34vw, 440px);
+    border: var(--line) solid var(--ink);
+    border-radius: 22px;
+    overflow: hidden;
+    background: var(--cream2);
+    box-shadow: var(--pop);
+    cursor: zoom-in;
+    transition: transform var(--t-med) var(--bounce), box-shadow var(--t-med);
+
+}
+
+.ix-reel-item img { display: block; height: 100%; width: auto; transition: transform var(--t-slow) var(--ease-out); }
+.ix-reel-item:hover { transform: translateY(-4px) rotate(-.6deg); }
+.ix-reel-item:hover img { transform: scale(1.04); }
+.g-port .ix-reel-item { box-shadow: 0 4px 0 var(--ink), 8px 12px 0 var(--g1); }
+
+/* Two-up galleries: the button fills the figure */
+.ix-shot .ix-reel-item { width: 100%; height: 100%; border: 0; border-radius: 0; box-shadow: none; }
+.ix-shot .ix-reel-item:hover { transform: none; }
+.ix-shot .ix-reel-item img { width: 100%; height: 100%; object-fit: cover; }
+
+.ix-reel-nav {
+
+    position: absolute;
+    top: calc(50% - 32px);
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    padding: 0 0 4px;
+    font-family: var(--display);
+    font-size: 34px;
+    line-height: 1;
+    color: var(--ink);
+    background: var(--gold);
+    border: var(--line) solid var(--ink);
+    border-radius: 50%;
+    box-shadow: var(--pop-sm);
+    cursor: pointer;
+    transition: opacity var(--t-med), transform var(--t-med) var(--bounce);
+
+}
+
+.ix-reel-nav.prev { left: -16px; }
+.ix-reel-nav.next { right: -16px; }
+.ix-reel-nav:hover { transform: scale(1.08); }
+.ix-reel-nav:disabled { opacity: 0; pointer-events: none; }
+
+@media (max-width: 760px) { .ix-reel-nav { display: none; } .ix-reel-item { height: 300px; } }
+
+.ix-lightbox {
+
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: hidden;
+
+}
+
+.ix-lightbox::backdrop { background: rgba(20, 14, 38, .88); backdrop-filter: blur(6px); }
+.ix-lightbox[open] { display: grid; place-items: center; animation: ix-lb-in var(--t-med) var(--ease-out); }
+
+.ix-lightbox figure { margin: 0; display: grid; justify-items: center; gap: 14px; pointer-events: none; }
+.ix-lightbox img { max-width: min(92vw, 1200px); max-height: 80dvh; width: auto; height: auto; border: 3px solid var(--ink); border-radius: 18px; box-shadow: 0 8px 0 var(--ink); background: var(--cream2); }
+.ix-lightbox figcaption { max-width: 640px; padding: 0 16px; text-align: center; color: #fff; font-weight: 700; }
+
+.ix-lb-close, .ix-lb-nav {
+
+    position: absolute;
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    padding: 0 0 4px;
+    font-family: var(--display);
+    font-size: 32px;
+    line-height: 1;
+    color: var(--ink);
+    background: var(--gold);
+    border: var(--line) solid var(--ink);
+    border-radius: 50%;
+    box-shadow: var(--pop-sm);
+    cursor: pointer;
+
+}
+
+.ix-lb-close { top: 18px; right: 18px; background: var(--cream); }
+.ix-lb-nav { top: calc(50% - 26px); }
+.ix-lb-nav.prev { left: 18px; }
+.ix-lb-nav.next { right: 18px; }
+
+@media (max-width: 760px) { .ix-lb-nav { top: auto; bottom: 22px; } .ix-lb-nav.prev { left: calc(50% - 64px); } .ix-lb-nav.next { right: calc(50% - 64px); } }
+
+@keyframes ix-lb-in { from { opacity: 0; transform: scale(.96); } }
+@media (prefers-reduced-motion: reduce) { .ix-lightbox[open] { animation: none; } .ix-reel-item, .ix-reel-item img { transition: none; } }
