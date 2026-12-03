@@ -1,0 +1,33 @@
+# Lighthouse check on the live site after every deploy.
+# It never blocks a deploy: a red check here means a score dropped below the bar in .github/lighthouse/lighthouserc.json.
+name: Site quality check
+
+on:
+  workflow_run:
+    workflows: ["Deploy static content to Pages"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for the CDN to serve the new build
+        run: sleep 60
+      - name: Lighthouse (mobile)
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          urls: |
+            https://devangsharma28.github.io/ionixgames/
+            https://devangsharma28.github.io/ionixgames/games.html
+            https://devangsharma28.github.io/ionixgames/idle-bakery-cafe.html
+            https://devangsharma28.github.io/ionixgames/contact.html
+            https://devangsharma28.github.io/ionixgames/presskit.html
+          configPath: .github/lighthouse/lighthouserc.json
+          runs: 2
+          uploadArtifacts: true

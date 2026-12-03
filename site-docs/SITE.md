@@ -369,6 +369,7 @@ Google Analytics 4 records these custom events, in addition to normal page views
 | `contact_form_error` | The contact form fails to send |
 | `page_not_found` | Someone lands on the 404 page |
 | `press_kit_download` | A press kit zip is downloaded (`kit`: e.g. `idle-bakery-cafe`) — added 3 Dec 2026 |
+| `sound_toggle` | The speaker button turns sound effects on or off (`sound`: `on` / `off`) — added 3 Dec 2026 |
 | `theme_toggle` | The sun/moon button switches theme (`theme`: `day` or `dusk`) — added 3 Dec 2026 |
 
 Clicks on the phone sticky "Play Free" bar on game pages count as `play_store_click` with `link_location` = `sticky_play_bar`.
@@ -551,6 +552,16 @@ A typo in the name fails the deploy and leaves the live site unchanged. Check th
 - **Colours per game:** game pages carry `g-bakery`, `g-port` or `g-juice` on `<body>`. The accent colours (labels, outlined words, loop numbers, art shadow, CTA glow, progress bar) are set at the end of `ionix.css`. A new game page needs its own class and three colour values there.
 - **Page transitions:** pages fade into each other in Chrome, Edge and Safari 18.2+, with the header staying in place. Other browsers navigate normally. Off when the visitor prefers reduced motion.
 - **Press kit (`presskit.html`):** studio facts, a studio logo zip and one zip per game. The zips are built at deploy time by `.github/scripts/build_presskit.sh` from the full-size source art, so they don't exist when previewing locally. **When art changes, update the file list in that script and the sizes shown on the page.** Linked from every footer and listed in `sitemap.xml`.
+
+## 14f. AAA pass (3 Dec 2026)
+
+- **Accessibility:** every page passes WCAG AA text contrast in day and dusk, at phone and desktop widths. Small white labels sit on deeper fills (raspberry `#D23C66`, deep purple, deep-grass footer); small labels on bright green use dark text. Keep new labels to these pairs.
+- **Share cards:** each game page shares a 1200×630 JPG (`Games/web/<game>-share.jpg`): key art, logo, one line and a "Free on Google Play" badge. Remake them if the art changes.
+- **Browser toolbar colour** follows the header and switches with dusk.
+- **Loading placeholders:** card and gallery images shimmer until they arrive, then fade in (`ionix.js`, only while loading).
+- **Sound:** a speaker button next to the sun/moon. Off by default and remembered. Sounds are generated in the browser (no audio files): pop on buttons, a coin clink on the wallet and Feel Lab coins (pitch climbs with the combo), a chime on theme change.
+- **3D port:** a "Tap the port!" hint appears above the model shortly after it loads. Each tap pops coins and starts a brief "rush hour" where ships, cranes and trains speed up.
+- **Quality check:** `.github/workflows/quality.yml` runs Lighthouse on five live pages after every deploy. It never blocks a deploy. A red check in the **Actions** tab means a score fell below the bar in `.github/lighthouse/lighthouserc.json` (accessibility and SEO 95, performance 80 as a warning). Reports are attached to each run.
 
 ## 15. Issues and to-dos found
 

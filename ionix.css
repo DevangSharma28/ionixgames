@@ -3010,3 +3010,121 @@ footer a, .ix-foot-legal a { color: #fff; border-bottom-color: var(--gold); }
 .ix-sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 [data-theme="dusk"] .ix-get-plats span { color: var(--ink); }
+
+/* ---------- Image placeholders (classes added by ionix.js only while loading) ---------- */
+
+.ix-loading {
+
+    background-image: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .6) 50%, transparent 70%) !important;
+    background-size: 220% 100% !important;
+    background-color: var(--cream2) !important;
+    animation: ix-shimmer 1.3s linear infinite;
+
+}
+
+@keyframes ix-shimmer { from { background-position: 160% 0; } to { background-position: -60% 0; } }
+
+img.ix-fade { opacity: 0; transition: opacity .5s var(--ease-out), transform var(--t-slow) var(--ease-out); }
+img.ix-fade.ix-in { opacity: 1; }
+
+[data-theme="dusk"] .ix-loading { background-color: #3B2E68 !important; background-image: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .12) 50%, transparent 70%) !important; }
+
+@media (prefers-reduced-motion: reduce) { .ix-loading { animation: none; } img.ix-fade { transition: none; } }
+
+/* ---------- Sound toggle (shares the theme button's look) ---------- */
+
+.ix-sound-btn {
+
+    flex: none;
+    width: 44px;
+    height: 44px;
+    margin-left: 10px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: var(--cream);
+    border: var(--line) solid var(--ink);
+    box-shadow: var(--pop-sm);
+    cursor: pointer;
+    transition: transform var(--t-med) var(--bounce);
+
+}
+
+.ix-sound-btn:hover { transform: translateY(-2px) rotate(6deg); }
+.ix-sound-btn:active { transform: translateY(1px); box-shadow: 0 1px 0 var(--ink); }
+.ix-sound-btn svg { width: 22px; height: 22px; fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.ix-sound-btn .spk { fill: var(--violet2); }
+.ix-sound-btn .w1, .ix-sound-btn .w2 { display: none; }
+.ix-sound-btn.on .w1, .ix-sound-btn.on .w2 { display: inline; }
+.ix-sound-btn.on .x { display: none; }
+.ix-sound-btn.on .spk { fill: var(--gold); }
+
+[data-theme="dusk"] .ix-sound-btn { background: #3A2E63; }
+[data-theme="dusk"] .ix-sound-btn svg { stroke: #F3EEFF; }
+
+@media (max-width: 1024px) {
+
+    .ix-sound-btn { margin-left: auto; }
+    .ix-sound-btn + .ix-theme-btn { margin-left: 8px; }
+
+}
+
+/* ---------- "Tap the port" hint (positioned by ionix-island.js) ---------- */
+
+.ix-port-hint {
+
+    position: absolute;
+    z-index: 2;
+    padding: 8px 16px 7px;
+    font-family: var(--display);
+    font-size: 16px;
+    letter-spacing: .03em;
+    color: var(--ink);
+    background: var(--gold);
+    border: var(--line) solid var(--ink);
+    border-radius: 14px;
+    box-shadow: var(--pop-sm);
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, -100%) translateY(8px) scale(.9);
+    transition: opacity var(--t-med), transform var(--t-med) var(--bounce);
+
+}
+
+.ix-port-hint::after {
+
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -9px;
+    width: 14px;
+    height: 14px;
+    margin-left: -7px;
+    background: var(--gold);
+    border-right: var(--line) solid var(--ink);
+    border-bottom: var(--line) solid var(--ink);
+    transform: rotate(45deg);
+
+}
+
+.ix-port-hint.show { opacity: 1; transform: translate(-50%, -100%); animation: ix-hint-bob 1.6s ease-in-out .4s infinite; }
+
+@keyframes ix-hint-bob { 50% { transform: translate(-50%, -100%) translateY(-6px); } }
+
+@media (prefers-reduced-motion: reduce) { .ix-port-hint.show { animation: none; } }
+
+/* Phone header: logo, wallet, sound, theme and menu all fit at 360px */
+.nav-toggle { flex: none; }
+@media (max-width: 760px) {
+
+    .ix-sound-btn, .ix-theme-btn { width: 40px; height: 40px; border-radius: 12px; }
+    .ix-sound-btn + .ix-theme-btn { margin: 0 8px 0 6px; }
+
+}
+@media (max-width: 400px) {
+
+    .navbar .brand-logo { width: 76px; height: auto; }
+    .ix-sound-btn, .ix-theme-btn { width: 38px; height: 38px; }
+
+}

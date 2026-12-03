@@ -453,6 +453,7 @@
                 score += gained;
                 scoreVal.textContent = score;
                 if (combo > 1) showCombo('COMBO x' + combo);
+                if (window.ixSfx) ixSfx('coin', combo); // pitch climbs with the combo (only if sound is on)
                 coin.classList.add('demo-coin-pop');
                 var r = coin.getBoundingClientRect();
                 var sr = screen.getBoundingClientRect();

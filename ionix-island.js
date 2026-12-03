@@ -1335,6 +1335,7 @@
     proxy.position.set(-0.5, 0.4, 0);
     world.add(proxy);
 
+    var boost = 0, taps = 0, hint = null;
     var raycaster = new THREE.Raycaster();
     var ndc = new THREE.Vector2();
     var squash = 0;
@@ -1351,6 +1352,10 @@
         var hit = pick(e);
         if (!hit) return;
         squash = 1;
+        boost = 1; // rush hour: the whole port speeds up, then eases back
+        taps++;
+        if (window.ixSfx) window.ixSfx('coin', taps);
+        if (hint) { hint.classList.remove('show'); setTimeout(function () { if (hint) { hint.remove(); hint = null; } }, 400); }
         var p = world.worldToLocal(hit.point.clone());
         for (var i = 0; i < 3; i++) popCoin(p.x + (i - 1) * 0.3, Math.max(0.4, p.y), p.z, i * 0.06);
         if (REDUCED) render(0);
@@ -1392,6 +1397,22 @@
     // Fade the port in once its first frame exists
     requestAnimationFrame(function () { host.classList.add('ix-world-ready'); });
 
+    // "Tap the port" hint, pinned above the model; gone after the first tap or a few seconds
+    setTimeout(function () {
+        if (taps) return;
+        var v = new THREE.Vector3(-0.5, 3.4, 0).applyMatrix4(world.matrixWorld).project(camera);
+        if (Math.abs(v.x) > 1 || Math.abs(v.y) > 1) return;
+        hint = document.createElement('span');
+        hint.className = 'ix-port-hint';
+        hint.setAttribute('aria-hidden', 'true');
+        hint.textContent = 'Tap the port!';
+        hint.style.left = ((v.x + 1) / 2 * 100) + '%';
+        hint.style.top = ((1 - v.y) / 2 * 100) + '%';
+        host.appendChild(hint);
+        requestAnimationFrame(function () { if (hint) hint.classList.add('show'); });
+        setTimeout(function () { if (hint) { hint.classList.remove('show'); } }, 7000);
+    }, 1800);
+
     document.addEventListener('ix-theme', function () { applyTheme(); if (REDUCED) render(0); });
 
     if (REDUCED) {
@@ -1430,7 +1451,8 @@
 
         dt = Math.min(dt, 0.1);
         elapsed += dt;
-        simulate(dt);
+        simulate(dt * (1 + boost * 2.5));
+        boost = Math.max(0, boost - dt * 0.45);
         render(elapsed);
     }
 

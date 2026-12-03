@@ -43,6 +43,79 @@
         bar.insertBefore(btn, bar.querySelector('.nav-toggle'));
     })();
 
+    /* ---------- Optional UI sounds: off by default, synthesised (no audio files) ---------- */
+    (function () {
+        var bar = document.querySelector('.navbar .container');
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!bar || !AC) return;
+        var on = store('ix-sound') === 'on', ctx = null;
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ix-sound-btn';
+        btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9h4l5-4v14l-5-4H4z"/><path class="w1" d="M16 9.5a3.5 3.5 0 0 1 0 5"/><path class="w2" d="M18.5 7a7 7 0 0 1 0 10"/><path class="x" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>';
+
+        function sync() {
+            btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+            btn.setAttribute('aria-label', on ? 'Turn sound effects off' : 'Turn sound effects on');
+            btn.title = on ? 'Sound on' : 'Sound off';
+            btn.classList.toggle('on', on);
+        }
+
+        function tone(from, to, dur, type, vol, delay) {
+            ctx = ctx || new AC();
+            if (ctx.state === 'suspended') ctx.resume();
+            var t = ctx.currentTime + (delay || 0), o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = type;
+            o.frequency.setValueAtTime(from, t);
+            o.frequency.exponentialRampToValueAtTime(to, t + dur);
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.exponentialRampToValueAtTime(vol, t + 0.012);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+            o.connect(g);
+            g.connect(ctx.destination);
+            o.start(t);
+            o.stop(t + dur + 0.03);
+        }
+
+        var SFX = {
+            pop: function () { tone(480, 860, 0.09, 'triangle', 0.09); },
+            coin: function (n) { var k = Math.pow(1.06, Math.min((n || 1) - 1, 8)); tone(1320 * k, 1320 * k, 0.06, 'square', 0.035); tone(1760 * k, 1760 * k, 0.16, 'square', 0.035, 0.055); },
+            chime: function () { tone(660, 990, 0.18, 'sine', 0.08); tone(990, 1320, 0.24, 'sine', 0.06, 0.09); }
+        };
+        window.ixSfx = function (name, n) { if (on && SFX[name]) SFX[name](n); };
+
+        btn.addEventListener('click', function () {
+            on = !on;
+            store('ix-sound', on ? 'on' : 'off');
+            sync();
+            if (on) SFX.chime();
+            if (typeof gtag === 'function') gtag('event', 'sound_toggle', { sound: on ? 'on' : 'off' });
+        });
+
+        document.addEventListener('click', function (e) {
+            if (!on || !e.target.closest) return;
+            var t = e.target.closest('.ix-pill-coin, .ix-theme-btn, .btn, .ix-topics button, .demo-replay');
+            if (!t) return;
+            if (t.matches('.ix-pill-coin')) SFX.coin(1);
+            else if (t.matches('.ix-theme-btn')) SFX.chime();
+            else SFX.pop();
+        });
+
+        sync();
+        bar.insertBefore(btn, bar.querySelector('.ix-theme-btn') || bar.querySelector('.nav-toggle'));
+    })();
+
+    /* ---------- Image placeholders: shimmer until a lazy image arrives, then fade it in ---------- */
+    document.querySelectorAll('.ix-card-art, .game-art, .ix-shot, .ix-kit-art').forEach(function (box) {
+        var img = box.querySelector('img');
+        if (!img || (img.complete && img.naturalWidth)) return;
+        box.classList.add('ix-loading');
+        img.classList.add('ix-fade');
+        function done() { box.classList.remove('ix-loading'); img.classList.add('ix-in'); }
+        img.addEventListener('load', done, { once: true });
+        img.addEventListener('error', done, { once: true });
+    });
+
     /* ---------- Game pages: sticky "Play" bar on phones ---------- */
     (function () {
         var hero = document.querySelector('.ix-gh');
