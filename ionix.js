@@ -22,8 +22,11 @@
         btn.type = 'button';
         btn.className = 'ix-theme-btn';
         btn.innerHTML = '<span class="ix-theme-sun" aria-hidden="true"></span><span class="ix-theme-moon" aria-hidden="true"></span>';
+        var meta = document.querySelector('meta[name="theme-color"]');
         function sync() {
             var dusk = root.dataset.theme === 'dusk';
+            // Browser toolbar matches the header colour
+            if (meta) meta.content = dusk ? '#1E163A' : '#7B6F8B';
             btn.setAttribute('aria-pressed', dusk ? 'true' : 'false');
             btn.setAttribute('aria-label', dusk ? 'Switch to day theme' : 'Switch to dusk theme');
             btn.title = dusk ? 'Day mode' : 'Dusk mode';

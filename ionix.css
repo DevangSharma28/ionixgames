@@ -23,7 +23,7 @@
     --grass: #6CC87A;
     --grass2: #4BA65B;
     --berry: #FF7A93;
-    --berry2: #E0577A;
+    --berry2: #C7335D;
     --violet: #8A6FD1;
     --violet2: #6A50B5;
     --aqua: #4CC9C0;
@@ -41,7 +41,7 @@
     --orange: #FF9D5C;
     --text: #2F2545;
     --text2: #5C5078;
-    --muted: #8F86A8;
+    --muted: #6B6189;
     --border: rgba(47, 37, 69, .14);
 
     --display: "Lilita One", "Nunito", sans-serif;
@@ -2851,7 +2851,7 @@ a.achievement-card:hover { transform: translateY(-6px) rotate(-.4deg); box-shado
 
     --text2: #5C5078;
     --ink2: #463A63;
-    --muted: #8F86A8;
+    --muted: #6B6189;
 
 }
 
@@ -2918,7 +2918,7 @@ a.achievement-card:hover { transform: translateY(-6px) rotate(-.4deg); box-shado
 [data-theme="dusk"] #featured-games::before { background-image: radial-gradient(circle at 30px 34px, #3B2E68 0 29px, transparent 29.5px); }
 
 /* Grass footer under moonlight */
-[data-theme="dusk"] footer { --grass: #3F8F57; box-shadow: inset 0 10px 0 rgba(255, 255, 255, .1); }
+[data-theme="dusk"] footer { --grass: #276B3A; box-shadow: inset 0 10px 0 rgba(255, 255, 255, .1); }
 
 @media (prefers-reduced-motion: reduce) { .ix-theme-btn span { transition: none; } }
 
@@ -2933,9 +2933,9 @@ a.achievement-card:hover { transform: translateY(-6px) rotate(-.4deg); box-shado
 
 /* ---------- Game pages: each game gets its own accent ---------- */
 
-.g-bakery { --g1: #FF8FA8; --g2: #E0577A; --g-tint: rgba(255, 143, 168, .22); --sky3: #FFE0D6; }
-.g-port   { --g1: #45C3E0; --g2: #2E7FC0; --g-tint: rgba(69, 195, 224, .22); --sky3: #CFEFF6; }
-.g-juice  { --g1: #FFB43F; --g2: #F07A2B; --g-tint: rgba(255, 180, 63, .24); --sky3: #FFF0C4; }
+.g-bakery { --g1: #FF8FA8; --g2: #C7335D; --g-tint: rgba(255, 143, 168, .22); --sky3: #FFE0D6; }
+.g-port   { --g1: #45C3E0; --g2: #2370AC; --g-tint: rgba(69, 195, 224, .22); --sky3: #CFEFF6; }
+.g-juice  { --g1: #FFB43F; --g2: #B8520F; --g-tint: rgba(255, 180, 63, .24); --sky3: #FFF0C4; }
 
 :is(.g-bakery, .g-port, .g-juice) .eyebrow { background: var(--g2); }
 :is(.g-bakery, .g-port, .g-juice) .outline-text { color: var(--g1); }
@@ -2981,3 +2981,32 @@ a.achievement-card:hover { transform: translateY(-6px) rotate(-.4deg); box-shado
 
 @media (max-width: 1024px) { .ix-kits { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 760px) { .ix-kits { grid-template-columns: 1fr; } }
+
+/* ===========================================================
+   ACCESSIBILITY: text contrast (WCAG AA 4.5:1 for small text)
+   Bright fills stay; small white labels get deeper fills,
+   small labels on bright green get ink text instead
+=========================================================== */
+
+.eyebrow, .ix-poster-tag, .ix-card:first-child .ix-card-ribbon { background: #D23C66; }
+:is(.g-bakery, .g-port, .g-juice) .eyebrow { background: var(--g2); }
+
+.ix-card-ribbon, .ix-status, .hero-tag:first-of-type, .ix-kit-status { color: var(--ink); text-shadow: none; }
+.ix-card:first-child .ix-card-ribbon { color: #fff; text-shadow: 0 2px 0 var(--ink); }
+.ix-kit-status { background: var(--grass); }
+.demo-replay { color: var(--ink) !important; text-shadow: none; }
+.ix-game:nth-child(n+4) .ix-status, .ix-card.is-soon .ix-card-ribbon { background: var(--violet2); color: #fff; }
+
+.btn-outline, .ix-term-bar, .legal-num { background: var(--violet2); }
+.contact-card-link { color: #2E8044 !important; }
+
+/* Deep-grass footer so white text reads; links white with a gold underline */
+footer { --grass: #2E8044; }
+footer a, .ix-foot-legal a { color: #fff; border-bottom-color: var(--gold); }
+
+/* Breadcrumb links: comfortable tap target */
+.ix-crumbs a { display: inline-block; padding: 4px 0; }
+
+.ix-sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+[data-theme="dusk"] .ix-get-plats span { color: var(--ink); }
