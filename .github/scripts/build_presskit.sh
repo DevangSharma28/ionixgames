@@ -24,10 +24,16 @@ kit ionix-games-studio \
     "ionix-games-social-card.jpg=LOGO/social-card.jpg"
 
 kit port-empire-cargo-tycoon \
-    "port-empire-logo.png=Games/Port Empire Cargo Tycoon/Port Empire Cargo Tycoon Logo (1).png" \
-    "port-empire-icon-512.png=Games/Port Empire Cargo Tycoon/store_icon_512.png" \
-    "port-empire-key-art-1.png=Games/Port Empire Cargo Tycoon/Sunset Symphony at the Container Port-1.png" \
-    "port-empire-key-art-2.png=Games/Port Empire Cargo Tycoon/Golden Sunset at the Busy Container Port-2.png"
+    "port-empire-logo.png=Games/Port Empire Cargo Tycoon/MainTitleLogo.png" \
+    "port-empire-icon.png=Games/Port Empire Cargo Tycoon/MainGameIcon.png" \
+    "port-empire-landscape-1.png=Games/Port Empire Cargo Tycoon/PortLandscapeArt01.png" \
+    "port-empire-landscape-2.png=Games/Port Empire Cargo Tycoon/PortLandscapeArt02.png" \
+    "port-empire-landscape-3.png=Games/Port Empire Cargo Tycoon/PortLandscapeArt03.png" \
+    "port-empire-landscape-4.png=Games/Port Empire Cargo Tycoon/PortLandscapeArt04.png" \
+    "port-empire-portrait-1.png=Games/Port Empire Cargo Tycoon/PortPortraitArt01.png" \
+    "port-empire-portrait-2.png=Games/Port Empire Cargo Tycoon/PortPortraitArt02.png" \
+    "port-empire-portrait-3.png=Games/Port Empire Cargo Tycoon/PortPortraitArt03.png" \
+    "port-empire-portrait-4.png=Games/Port Empire Cargo Tycoon/PortPortraitArt04.png"
 
 kit juice-king-tycoon \
     "juice-king-logo.png=Games/JuiceKingTycoon/Juice King Tycoon Logo(1).png" \
@@ -37,8 +43,8 @@ kit juice-king-tycoon \
 
 kit idle-bakery-cafe \
     "idle-bakery-cafe-logo.png=Games/IdleBakeryCafe/ChatGPT Image Jun 22, 2026, 04_16_26 PM.png" \
-    "idle-bakery-cafe-icon.webp=Games/web/idle-bakery-cafe-icon.webp" \
-    "idle-bakery-cafe-key-art-1.png=Games/IdleBakeryCafe/Art/47090463_41fd_4c6e_93e2_01ea9c01cc07_Idle_Bakery_Caf___Bake__Brew___Earn_.png" \
-    "idle-bakery-cafe-key-art-2.png=Games/IdleBakeryCafe/Cheerful Bakery Drive-Through Delight.png"
+    "idle-bakery-cafe-icon.png=Games/IdleBakeryCafe/mainIcon.png" \
+    "idle-bakery-cafe-landscape.png=Games/IdleBakeryCafe/LandscapeGAMES.png" \
+    "idle-bakery-cafe-portrait.png=Games/IdleBakeryCafe/PortraitGAMES.png"
 
 ls -la "$OUT"
