@@ -91,31 +91,43 @@ Home ─┬─ Games ──────── Google Play / CrazyGames (external
 
 **Purpose:** introduce the studio, show off the games, and point people to play them or get in touch.
 
+**The dive:** the whole page is one world you sink through as you scroll — sky → harbor surface → going under → shallows → deep → seabed. Styles live in `ionix-dive.css` and motion in `ionix-dive.js`, both loaded on the homepage only.
+- **Depth meter** (fixed, right edge, hidden on phones): counts from **ALT +120 m** in the sky to **DEPTH −400 m** at the seabed, with tick marks and the current zone (Sky · Surface · Sunlit · Twilight · Midnight · Seabed). Each section sets its depth with a `data-depth` attribute and the meter interpolates between them; the section eyebrows show the same numbers.
+- **Surface water**: soft wavy highlights drifting in two directions; the stats cards and featured banner cast a shadow on the water.
+- **Going under** (`#dive-under`): a pinned screen where the water rises over the view with a wave crest, a blinking marker buoy riding it, and bubbles. Under the surface: a glow from above, soft light shafts and a darkened edge. Then the "Our story" line rises in.
+- **Underwater ambience** (`.dv-sea`): one continuous gradient getting darker with depth, soft sun rays, schools of fish (the far ones blurred), kelp on the seabed, a fine grain over the gradients to stop colour banding, and a particle canvas — bubbles near the surface, glowing plankton deeper down. The canvas only runs while the sea is on screen.
+- **Scroll reveals**: underwater headings, the carousel, the Feel Lab, the terminal and the closing headline fade up as they come into view.
+- **Seabed footer**: sand with ripple lines instead of grass.
+- **Dusk theme**: same world, darker water and a night surface.
+- **Reduce motion**: no pinning, no particles, no swimming fish; the going-under screen shows as a still underwater panel.
+
 ### Sections (top to bottom)
 
-1. **Hero**
+1. **Sky — Hero**
    - Tags: "Independent Game Studio · Web · Mobile".
    - A big multicolour **IONIX** headline.
    - Tagline: *"We build games you can't put down — and the engine behind them."*
    - Intro card: *"Small team, high voltage. Every title we ship is hand-crafted for game feel first, and every lesson goes back into Ion Engine."*
    - Buttons: **Play Our Games** → Games, **Ion Engine** → Ion Engine.
    - **Live 3D cargo port** (right side on desktop, below the buttons on phones) — details below.
-2. **Stats row**: **4** games live / in dev · **2+** years building worlds · **2** platforms — mobile · web.
-3. **01 — Now Playing: "Our latest hit"**
-   - A big banner for **Idle Bakery Cafe**: logo, "Live on Google Play", *"Bake, brew & earn — turn a tiny drive-through into the busiest bakery cafe in town. Free to play."*
-   - Buttons: **Play Free** → Google Play, **All Games** → Games.
+   - A **Scroll to dive** cue at the bottom edge (desktop).
+2. **Surface — Stats row**: **4** games live / in dev · **2+** years building worlds · **2** platforms — mobile · web.
+3. **0 m — Now Playing**
+   - A big banner for the featured game (set in `featured.json`): logo, store status, description.
+   - Buttons: **Play Free** → Google Play, **Play In Browser** → CrazyGames.
    - The banner tilts and its art shifts slightly as the mouse moves.
-4. **Ticker**: a pink scrolling ribbon — Game Feel ✦ Ion Engine ✦ Unity ✦ Three.js ✦ WebGL ✦ Level Design.
-5. **02 — The Lineup**: one row per game with icon, name, short description, genre, platforms and status (see [Game catalog](#10-game-catalog)). Ends with an **All Games** button.
-6. **03 — Feel Lab: "Don't read about it. Play it."**
+4. **Going under**: *"Every game we make starts small: a juice stand, a cafe, a harbor. We keep digging until it's impossible to put down, and everything we learn on the way down goes into Ion Engine."* with a **More about us** link → About.
+5. **Ticker**: a glassy underwater current — Game Feel ✦ Ion Engine ✦ Unity ✦ Three.js ✦ WebGL ✦ Level Design.
+6. **−40 m — The Lineup**: a 3D card carousel of every game (see [Game catalog](#10-game-catalog)). **Prev / Next** buttons, dots, swipe on touch, arrow keys; clicking a side card brings it to the front, clicking the front card opens its store page. Ends with an **All Games** button.
+7. **−180 m — Feel Lab: "Don't read about it. Play it."**
    - A 12-second mini-game in a phone frame: tap the coins before the timer runs out.
    - Spec list: round length 12 s · combo window 900 ms · built with vanilla JS.
    - Shows your coin count at the end, with a **Replay** button.
-7. **04 — Coming Soon: Ion Engine**
+8. **−320 m — In Development: Ion Engine**
    - Text: *"Every game we ship teaches us something about the tools we wish we had…"*
    - **Explore The Engine** button.
-   - A fake terminal (`ION://TERMINAL v0.9 — PREVIEW`) types out an `ion init` / `ion build` session when it scrolls into view.
-8. **05 — Let's Talk**: a giant *"Let's make something loud."* headline with a **Start A Conversation** button → Contact.
+   - A fake terminal (`ION://TERMINAL`) types out an `ion init` / `ion build` session when it scrolls into view.
+9. **−400 m — Let's Talk** (seabed): a giant *"Let's make something loud."* headline with a **Start A Conversation** button → Contact. The footer sits on sand instead of grass on this page.
 
 ### The 3D cargo port (`ionix-island.js`)
 
@@ -364,6 +376,7 @@ Google Analytics 4 records these custom events, in addition to normal page views
 | `wallet_tap` | The coin wallet in the header is clicked |
 | `island_tap` | The 3D port on the home page is tapped (name kept from the old island so reports stay continuous) |
 | `feel_lab_round` | A Feel Lab mini-game round finishes |
+| `lineup_carousel` | The homepage lineup carousel is moved to a game (`game`) — added 3 Dec 2026 |
 | `scroll_depth` | The visitor scrolls past set depths of a page |
 | `generate_lead` | The contact form is sent |
 | `contact_form_error` | The contact form fails to send |

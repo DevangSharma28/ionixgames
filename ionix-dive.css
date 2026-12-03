@@ -1,0 +1,683 @@
+/* ===========================================================
+   IONIX — homepage dive
+   The homepage is one continuous world: sky → harbor surface →
+   going under → shallows → deep → seabed. Loaded on index.html
+   only, after ionix.css. Motion is driven by ionix-dive.js.
+=========================================================== */
+
+.ix-dive {
+
+    /* Surface water (metrics + now playing) */
+    --dv-s1: #8FDCEC;
+    --dv-s2: #62C3E3;
+    /* Water that rises over the screen, then the open sea below it */
+    --dv-w1: #56BFEA;
+    --dv-w2: #2466D4;
+    --dv-sea2: #2052C2;
+    --dv-sea3: #1A3E9F;
+    --dv-sea4: #152D7E;
+    --dv-sea5: #10205F;
+    --dv-sea6: #0B1642;
+    --dv-fish: rgba(9, 26, 84, .38);
+    --dv-sand: #8A6A45;
+
+}
+
+[data-theme="dusk"] .ix-dive {
+
+    --dv-s1: #3A78A0;
+    --dv-s2: #2C6590;
+    --dv-w1: #2F7DB4;
+    --dv-w2: #1A4C94;
+    --dv-sea2: #163F86;
+    --dv-sea3: #123272;
+    --dv-sea4: #0E255C;
+    --dv-sea5: #0A1A46;
+    --dv-sea6: #060F2E;
+    --dv-fish: rgba(2, 8, 30, .5);
+    --dv-sand: #5E4A33;
+
+}
+
+.sr-only {
+
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+
+}
+
+/* ---------- Sky: hero sea runs straight into the surface band (no fade gap) ---------- */
+
+.ix-dive .ix-sea { background: linear-gradient(180deg, #9FE3EE, var(--dv-s1)); }
+[data-theme="dusk"] .ix-dive .ix-sea { background: linear-gradient(180deg, #3E7FA6, var(--dv-s1)); }
+
+.dv-cue {
+
+    position: absolute;
+    left: 50%;
+    bottom: 22px;
+    z-index: 3;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 8px 18px 6px;
+    font-family: var(--display);
+    font-size: 14px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ink);
+    background: rgba(255, 255, 255, .82);
+    border: var(--line) solid var(--ink);
+    border-radius: 999px;
+    box-shadow: var(--pop-sm);
+    transform: translateX(-50%);
+
+}
+
+.dv-cue::after { content: "↓"; font-size: 18px; line-height: 1; animation: dv-bob 1.6s ease-in-out infinite; }
+
+@keyframes dv-bob { 50% { transform: translateY(5px); } }
+
+/* ---------- Surface band ---------- */
+
+/* Rippling water: two tiles of soft wavy highlights drifting in opposite directions.
+   Drift is a transform on a pseudo-element, so it stays on the compositor. */
+.ix-dive {
+
+    --dv-ripple: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='140'%3E%3Cg fill='none' stroke='%23fff' stroke-linecap='round'%3E%3Cpath d='M0 30Q75 16 150 30T300 30T450 30T600 30' stroke-opacity='.32' stroke-width='2'/%3E%3Cpath d='M0 98Q75 110 150 98T300 98T450 98T600 98' stroke-opacity='.18' stroke-width='1.5'/%3E%3C/g%3E%3C/svg%3E");
+    --dv-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.2 -.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+}
+
+.dv-surface {
+
+    position: relative;
+    padding-top: 34px;
+    overflow: clip;
+    background:
+        radial-gradient(ellipse 60% 35% at 78% 0%, rgba(255, 255, 255, .38), transparent 70%),
+        linear-gradient(180deg, var(--dv-s1), var(--dv-s2));
+
+}
+
+.dv-surface::before,
+.dv-surface::after,
+.dv-stage::before {
+
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -900px;
+    right: 0;
+    pointer-events: none;
+    background: var(--dv-ripple) 0 0 / 600px 140px;
+    animation: dv-drift 26s linear infinite;
+    will-change: transform;
+
+}
+
+.dv-surface::after { background-size: 900px 210px; background-position: 300px 70px; opacity: .6; animation-duration: 44s; animation-direction: reverse; }
+
+@keyframes dv-drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(600px, 0, 0); } }
+
+[data-theme="dusk"] .ix-dive :is(.dv-surface, .dv-stage)::before { opacity: .45; }
+[data-theme="dusk"] .ix-dive .dv-surface::after { opacity: .25; }
+
+.dv-surface > * { position: relative; z-index: 1; }
+.dv-surface .ix-metrics { margin-top: 0; }
+.dv-surface #featured { padding-bottom: 110px; }
+
+/* Panels float: a soft shadow on the water under each one */
+.dv-surface .ix-metrics .hero-metric { box-shadow: var(--pop), inset 0 -6px 0 var(--cream2), 0 28px 34px -20px rgba(6, 60, 110, .45); }
+.dv-surface .ix-feature { box-shadow: 0 8px 0 var(--ink), 0 40px 60px -26px rgba(6, 60, 110, .55); }
+
+/* ---------- The open sea ---------- */
+
+.dv-sea {
+
+    position: relative;
+    overflow-x: clip;
+    /* first 200vh sits behind the pinned "going under" stage, so the sea starts exactly where the stage ends */
+    background: linear-gradient(180deg, var(--dv-w2) 0, var(--dv-w2) 200vh, var(--dv-sea2) calc(200vh + 500px), var(--dv-sea3) 52%, var(--dv-sea4) 68%, var(--dv-sea5) 84%, var(--dv-sea6) 100%);
+
+    /* text sitting straight on the water is light; cream panels reset it below */
+    --ink2: #EAF4FF;
+    --text2: #D3E5FF;
+    --muted: #B7CEF3;
+
+}
+
+.dv-sea :is(.ix-card, .ix-spec, .ix-term, .demo-end, .phone-screen) {
+
+    --ink2: #463A63;
+    --text2: #5C5078;
+    --muted: #6B6189;
+
+}
+
+.dv-sea > section,
+.dv-sea > .ticker-section { position: relative; z-index: 2; }
+
+/* Fine grain over the deep gradients: kills colour banding, reads as "painted" */
+.dv-sea::after,
+.dv-stage::after {
+
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: var(--dv-grain) 0 0 / 180px 180px;
+    opacity: .09;
+
+}
+
+/* Particles stay in view for the whole sea, behind the content */
+.dv-particles {
+
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100vh;
+    margin-bottom: -100vh;
+    pointer-events: none;
+
+}
+
+.dv-sea-fx { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: clip; }
+.dv-sea-fx > * { position: absolute; }
+
+.dv-rays {
+
+    top: 200vh;
+    left: -15%;
+    right: -15%;
+    height: 1600px;
+    background: var(--dv-rays-img);
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .45) 45%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .45) 45%, transparent 100%);
+    filter: blur(14px);
+    transform-origin: 50% 0;
+    animation: dv-sway 14s ease-in-out infinite alternate;
+    will-change: transform;
+
+}
+
+/* Soft-edged light shafts (no hard stops, so no "barcode") */
+.ix-dive {
+
+    --dv-rays-img: repeating-linear-gradient(100deg,
+        rgba(255, 255, 255, 0) 0,
+        rgba(255, 255, 255, .13) 46px,
+        rgba(255, 255, 255, 0) 110px,
+        rgba(255, 255, 255, 0) 190px,
+        rgba(255, 255, 255, .07) 220px,
+        rgba(255, 255, 255, 0) 250px,
+        rgba(255, 255, 255, 0) 400px);
+
+}
+
+@keyframes dv-sway { from { transform: skewX(-6deg); } to { transform: skewX(6deg); } }
+
+/* Schools of fish crossing the water */
+.dv-fish {
+
+    left: 0;
+    width: 230px;
+    height: 90px;
+    background: var(--dv-fish);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 230 90'%3E%3Cg%3E%3Cpath d='M10 30q22-16 44 0q-22 16-44 0zm44 0l14-10v20z'/%3E%3Cpath d='M70 14q16-12 32 0q-16 12-32 0zm32 0l10-7v14z'/%3E%3Cpath d='M92 52q26-18 52 0q-26 18-52 0zm52 0l16-11v22z'/%3E%3Cpath d='M150 24q14-10 28 0q-14 10-28 0zm28 0l9-6v12z'/%3E%3Cpath d='M40 70q16-12 32 0q-16 12-32 0zm32 0l10-7v14z'/%3E%3Cpath d='M176 64q18-12 36 0q-18 12-36 0zm36 0l11-8v16z'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 230 90'%3E%3Cg%3E%3Cpath d='M10 30q22-16 44 0q-22 16-44 0zm44 0l14-10v20z'/%3E%3Cpath d='M70 14q16-12 32 0q-16 12-32 0zm32 0l10-7v14z'/%3E%3Cpath d='M92 52q26-18 52 0q-26 18-52 0zm52 0l16-11v22z'/%3E%3Cpath d='M150 24q14-10 28 0q-14 10-28 0zm28 0l9-6v12z'/%3E%3Cpath d='M40 70q16-12 32 0q-16 12-32 0zm32 0l10-7v14z'/%3E%3Cpath d='M176 64q18-12 36 0q-18 12-36 0zm36 0l11-8v16z'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+    width: 340px;
+    height: 133px;
+    animation: dv-swim-l 46s linear infinite, dv-school 3.6s ease-in-out infinite alternate;
+
+}
+
+/* The fish face left (heads at the low-x end), so the base swim goes right-to-left.
+   Swim moves `translate`, the school's gentle bob moves `transform`, so they combine. */
+.dv-fish.f1 { top: calc(200vh + 160px); animation-delay: -12s, 0s; }
+.dv-fish.f2 { top: 46%; scale: .6; animation-duration: 60s, 4.2s; animation-delay: -40s, -1s; opacity: .75; filter: blur(1px); }
+.dv-fish.f3 { top: 72%; scale: 1.3; animation-duration: 74s, 5s; animation-delay: -20s, -2s; opacity: .55; filter: blur(2px); }
+
+@keyframes dv-swim-l { from { translate: 110vw 0; } to { translate: -460px 0; } }
+@keyframes dv-school { from { transform: translateY(-8px) skewY(-1deg); } to { transform: translateY(8px) skewY(1deg); } }
+
+/* Kelp + rocks along the seabed */
+.dv-kelp {
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 300px;
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 300' preserveAspectRatio='none'%3E%3Cg fill='%231C8C8A' opacity='.55'%3E%3Cpath d='M40 300c-14-60 22-90 6-150s18-90 8-140c22 50-6 90 10 140s-14 90 0 150z'/%3E%3Cpath d='M78 300c-10-44 16-70 4-110s14-70 6-100c16 36-4 66 8 106s-10 66 0 104z'/%3E%3Cpath d='M470 300c-14-56 20-88 6-140s16-82 8-130c20 46-6 84 8 132s-12 84 0 138z'/%3E%3Cpath d='M520 300c-10-40 14-64 4-100s12-60 6-90c14 32-4 60 6 94s-8 60 0 96z'/%3E%3Cpath d='M300 300c-8-30 12-50 4-76s10-44 4-66c12 24-2 46 6 70s-8 44 0 72z'/%3E%3C/g%3E%3Cpath fill='%23081A48' d='M0 300v-40c40-26 90-34 130-14c30-30 90-40 130-10c50-24 120-20 170 6c40-20 120-24 170 8v50z'/%3E%3C/svg%3E") bottom / 900px 300px repeat-x;
+
+}
+
+/* ---------- Going under: pinned stage ---------- */
+
+.dv-under { height: 200vh; padding: 0 !important; }
+
+.dv-stage {
+
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: linear-gradient(180deg, var(--dv-s2), color-mix(in srgb, var(--dv-s2) 80%, var(--dv-w1)));
+
+}
+
+.dv-water {
+
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 70% 26% at 50% 0%, rgba(255, 255, 255, .34), transparent 72%),
+        radial-gradient(ellipse 120% 80% at 50% 50%, transparent 55%, rgba(6, 20, 70, .32) 100%),
+        linear-gradient(180deg, var(--dv-w1) 0%, color-mix(in srgb, var(--dv-w1) 40%, var(--dv-w2)) 22%, var(--dv-w2) 60%);
+    transform: translate3d(0, calc((1 - var(--fill, 0)) * 104%), 0);
+    will-change: transform;
+
+}
+
+/* Light shafts under the surface */
+.dv-water::after {
+
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -20%;
+    right: -20%;
+    background: var(--dv-rays-img);
+    -webkit-mask-image: linear-gradient(180deg, #000, transparent 80%);
+    mask-image: linear-gradient(180deg, #000, transparent 80%);
+    filter: blur(12px);
+    transform-origin: 50% 0;
+    animation: dv-sway 12s ease-in-out infinite alternate;
+    will-change: transform;
+
+}
+
+.dv-bub { z-index: 1; }
+
+/* Marker buoy riding the crest, so the empty surface has something to watch */
+.dv-buoy {
+
+    position: absolute;
+    top: -72px;
+    left: 74%;
+    z-index: 1;
+    width: 36px;
+    height: 56px;
+    border: var(--line) solid var(--ink);
+    border-radius: 18px 18px 9px 9px;
+    background: linear-gradient(180deg, #fff 0 24%, var(--berry) 24% 50%, #fff 50% 72%, var(--berry) 72%);
+    box-shadow: inset -7px 0 0 rgba(0, 0, 0, .12);
+    transform-origin: 50% 80%;
+    animation: dv-buoy 3.2s ease-in-out infinite;
+
+}
+
+.dv-buoy::before {
+
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -15px;
+    width: 10px;
+    height: 12px;
+    margin-left: -5px;
+    background: var(--gold);
+    border: var(--line) solid var(--ink);
+    border-radius: 4px;
+    box-shadow: 0 0 16px 5px rgba(255, 214, 100, .75);
+    animation: dv-blink 1.8s steps(2) infinite;
+
+}
+
+@keyframes dv-buoy { 0%, 100% { transform: translateY(0) rotate(-7deg); } 50% { transform: translateY(7px) rotate(7deg); } }
+@keyframes dv-blink { 50% { box-shadow: 0 0 4px 1px rgba(255, 214, 100, .4); } }
+
+/* Wave crest riding on top of the rising water */
+.dv-water::before {
+
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -34px;
+    height: 36px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 36'%3E%3Cpath fill='%2356BFEA' d='M0 22c30 0 30-16 60-16s30 16 60 16 30-16 60-16 30 16 60 16v14H0z'/%3E%3Cpath fill='%23fff' opacity='.55' d='M0 22c30 0 30-16 60-16s30 16 60 16 30-16 60-16 30 16 60 16v3c-30 0-30-16-60-16s-30 16-60 16-30-16-60-16S30 25 0 25z'/%3E%3C/svg%3E") 0 0 / 240px 36px repeat-x;
+    animation: dv-crest 5s linear infinite;
+
+}
+
+[data-theme="dusk"] .ix-dive .dv-water::before { filter: hue-rotate(8deg) brightness(.62); }
+
+@keyframes dv-crest { to { background-position-x: 240px; } }
+
+.dv-bub {
+
+    position: absolute;
+    left: var(--x);
+    bottom: -40px;
+    width: var(--s);
+    height: var(--s);
+    border: 2px solid rgba(255, 255, 255, .7);
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, .8) 0 14%, rgba(255, 255, 255, .08) 16%);
+    animation: dv-rise 4.6s var(--d) ease-in infinite;
+
+}
+
+@keyframes dv-rise {
+
+    from { transform: translate(0, 0); opacity: 0; }
+    15% { opacity: 1; }
+    to { transform: translate(14px, -105vh); opacity: .2; }
+
+}
+
+.dv-story {
+
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    opacity: var(--reveal, 0);
+    transform: translateY(calc((1 - var(--reveal, 0)) * 46px));
+
+}
+
+.dv-kicker {
+
+    display: block;
+    margin-bottom: 18px;
+    font-family: var(--display);
+    font-size: 16px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #DCEBFF;
+
+}
+
+.dv-story p {
+
+    max-width: 980px;
+    margin: 0 auto;
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(26px, 3.4vw, 50px);
+    line-height: 1.18;
+    color: #fff;
+    text-shadow: 0 3px 0 rgba(10, 24, 80, .45);
+
+}
+
+.dv-story mark {
+
+    background: none;
+    color: var(--gold);
+    -webkit-text-stroke: 7px var(--ink);
+    paint-order: stroke fill;
+    text-shadow: 0 4px 0 var(--ink);
+
+}
+
+.dv-more {
+
+    display: inline-block;
+    margin-top: 26px;
+    font-family: var(--display);
+    font-size: 16px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: #fff;
+    text-decoration: none;
+    border-bottom: 2px solid rgba(255, 255, 255, .6);
+
+}
+
+.dv-more:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ---------- Ticker becomes a glassy current ---------- */
+
+.ix-dive .ticker-section {
+
+    margin: 0;
+    padding: 14px 0;
+    transform: none;
+    background: rgba(255, 255, 255, .07);
+    border-top: 2px solid rgba(255, 255, 255, .22);
+    border-bottom: 2px solid rgba(255, 255, 255, .22);
+    box-shadow: none;
+
+}
+
+.ix-dive .ticker-group span { font-size: clamp(20px, 2.6vw, 32px); }
+
+/* ---------- Lineup: 3D card carousel ---------- */
+
+.ix-dive #featured-games { margin-top: 0; background: none; text-align: center; }
+.ix-dive #featured-games::before { display: none; }
+.ix-dive #featured-games .section-header { margin: 0 auto 40px; }
+
+.ix-cards.is-carousel {
+
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas: "card";
+    justify-items: center;
+    perspective: 1600px;
+    padding: 30px 0 10px;
+    touch-action: pan-y;
+    text-align: left;
+
+}
+
+.ix-cards.is-carousel .ix-card {
+
+    grid-area: card;
+    width: min(380px, 78vw);
+    z-index: calc(10 - var(--a, 0));
+    transform: translateX(calc(var(--o, 0) * 80%)) translateZ(calc(var(--a, 0) * -200px)) rotateY(calc(var(--o, 0) * -32deg)) translateY(var(--lift, 0px));
+    filter: brightness(calc(1 - var(--a, 0) * .2)) saturate(calc(1 - var(--a, 0) * .25));
+    transition: transform .75s var(--ease-out), filter .5s, opacity .5s, box-shadow var(--t-med);
+    user-select: none;
+    -webkit-user-drag: none;
+
+}
+
+/* Pool of light the front card stands in */
+.ix-cards.is-carousel::before {
+
+    content: "";
+    grid-area: card;
+    align-self: end;
+    z-index: 0;
+    width: min(760px, 96vw);
+    height: 160px;
+    margin-bottom: -70px;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(150, 225, 255, .42), rgba(150, 225, 255, .12) 60%, transparent);
+    filter: blur(8px);
+    pointer-events: none;
+
+}
+
+.ix-cards.is-carousel .ix-card img { -webkit-user-drag: none; }
+.ix-cards.is-carousel .ix-card.is-far { opacity: 0; visibility: hidden; transition: transform .75s var(--ease-out), opacity .3s, visibility 0s .3s; }
+.ix-cards.is-carousel .ix-card:not(.is-active) { cursor: pointer; }
+.ix-cards.is-carousel .ix-card.is-active { box-shadow: 0 10px 0 var(--ink), 0 0 0 6px rgba(255, 255, 255, .22), 0 30px 60px rgba(4, 12, 50, .45); }
+.ix-cards.is-carousel .ix-card.is-active:hover,
+.ix-cards.is-carousel .ix-card.is-active:focus-visible { --lift: -8px; }
+.ix-cards.is-carousel .ix-card.is-active .ix-card-logo { animation: dv-float 3.4s ease-in-out infinite; }
+
+@keyframes dv-float { 50% { transform: translateY(-8px) scale(1.04) rotate(-1.5deg); } }
+
+.dv-car-ctrl {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 34px;
+
+}
+
+.dv-car-ctrl[hidden] { display: none; }
+.dv-car-ctrl .btn { background: var(--berry); min-width: 112px; }
+
+.dv-dots { display: flex; gap: 8px; }
+
+.dv-dot {
+
+    width: 14px;
+    height: 14px;
+    padding: 0;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .45);
+    cursor: pointer;
+    transition: width .35s var(--ease-out), background .35s;
+
+}
+
+.dv-dot[aria-current="true"] { width: 36px; background: #fff; }
+
+/* Dots are small visually but get a finger-sized hit area */
+.dv-dot { position: relative; }
+.dv-dot::after { content: ""; position: absolute; inset: -14px -6px; }
+
+.dv-all { margin-top: 34px; }
+
+/* ---------- Deep: feel lab + engine ---------- */
+
+.ix-dive #feel-lab .phone-frame { box-shadow: 0 10px 0 var(--ink), 0 0 80px rgba(120, 220, 255, .35), inset 0 -8px 0 var(--violet2) !important; }
+.ix-dive #engine-teaser .ix-engine { box-shadow: 0 8px 0 var(--ink), 0 0 90px rgba(130, 110, 255, .3); }
+
+/* ---------- Seabed: contact + footer on the sand ---------- */
+
+.ix-dive .ix-cta { padding-bottom: 300px !important; }
+.ix-dive footer {
+
+    --grass: var(--dv-sand);
+    margin-top: 0;
+    /* sand ripples: the water's wave lines, darkened */
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='140'%3E%3Cg fill='none' stroke='%232A1A0C' stroke-linecap='round' stroke-opacity='.16' stroke-width='2'%3E%3Cpath d='M0 30Q75 16 150 30T300 30T450 30T600 30'/%3E%3Cpath d='M0 98Q75 110 150 98T300 98T450 98T600 98'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 600px 140px,
+        linear-gradient(180deg, color-mix(in srgb, var(--dv-sand) 88%, #fff), var(--dv-sand) 40%, color-mix(in srgb, var(--dv-sand) 80%, #000));
+
+}
+
+/* ---------- Scroll reveals (added by ionix-dive.js, so no-JS shows everything) ---------- */
+
+.dv-rv { opacity: 0; transform: translateY(34px); transition: opacity .9s var(--ease-out), transform 1s var(--ease-out); transition-delay: var(--rd, 0s); }
+.dv-rv.is-in { opacity: 1; transform: none; }
+
+/* ---------- Depth meter ---------- */
+
+.dv-meter {
+
+    position: fixed;
+    right: 18px;
+    top: 50%;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    width: 64px;
+    padding: 10px 0 12px;
+    font-family: var(--display);
+    color: #fff;
+    text-shadow: 0 2px 0 rgba(0, 0, 0, .35);
+    background: rgba(28, 22, 64, .55);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    border: 2px solid rgba(255, 255, 255, .28);
+    border-radius: 18px;
+    transform: translateY(-50%);
+    pointer-events: none;
+
+}
+
+.dv-meter-k { font-size: 11px; letter-spacing: .12em; opacity: .85; }
+.dv-meter-z { order: 9; margin-top: 8px; font-size: 9px; letter-spacing: .1em; color: #BFEFFF; opacity: .9; transition: color .4s; }
+.dv-meter b { font-weight: 400; font-size: 19px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.dv-meter > span:not(.dv-meter-k) { font-size: 11px; opacity: .8; }
+
+.dv-meter-bar {
+
+    position: relative;
+    width: 6px;
+    height: 110px;
+    margin-top: 8px;
+    border-radius: 6px;
+    /* tick marks every 10% */
+    background: repeating-linear-gradient(180deg, transparent 0 10px, rgba(255, 255, 255, .35) 10px 11px), rgba(255, 255, 255, .16);
+    overflow: hidden;
+
+}
+
+.dv-meter-bar i {
+
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 100%;
+    border-radius: 6px;
+    background: linear-gradient(180deg, #FFE08A, #7FDBF2 40%, #3A7CE8);
+    transform: scaleY(var(--m, 0));
+    transform-origin: 50% 0;
+
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 760px) {
+
+    .dv-meter, .dv-cue { display: none; }
+    .dv-under { height: 170vh; }
+    .dv-story p { font-size: clamp(24px, 7vw, 32px); }
+    .dv-car-ctrl { gap: 10px; }
+    .dv-car-ctrl .btn { min-width: 0; }
+    .dv-fish.f3 { display: none; }
+    .ix-dive .ix-cta { padding-bottom: 220px !important; }
+
+}
+
+/* ---------- Reduced motion: same world, standing still ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .dv-under { height: auto; }
+    .dv-stage { position: relative; height: auto; min-height: 70vh; padding: 90px 0; }
+    .dv-water { transform: none; }
+    .dv-story { opacity: 1; transform: none; }
+    .dv-bub, .dv-fish, .dv-water::before, .dv-water::after, .dv-rays, .dv-cue::after, .dv-buoy, .dv-buoy::before,
+    .dv-surface::before, .dv-surface::after, .dv-stage::before,
+    .ix-cards.is-carousel .ix-card.is-active .ix-card-logo { animation: none; }
+    .dv-buoy { display: none; }
+    .dv-fish { display: none; }
+    .ix-cards.is-carousel .ix-card { transition: none; }
+
+}
