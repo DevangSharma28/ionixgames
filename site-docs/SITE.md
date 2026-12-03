@@ -368,6 +368,9 @@ Google Analytics 4 records these custom events, in addition to normal page views
 | `generate_lead` | The contact form is sent |
 | `contact_form_error` | The contact form fails to send |
 | `page_not_found` | Someone lands on the 404 page |
+| `theme_toggle` | The sun/moon button switches theme (`theme`: `day` or `dusk`) — added 3 Dec 2026 |
+
+Clicks on the phone sticky "Play Free" bar on game pages count as `play_store_click` with `link_location` = `sticky_play_bar`.
 
 **Consent:**
 - Ad storage is always denied.
@@ -530,6 +533,16 @@ A typo in the name fails the deploy and leaves the live site unchanged. Check th
 **To preview locally:** run `python3 .github/scripts/apply_featured.py`.
 
 **To add a game:** add an entry to `GAMES` in that script and add its art to `Games/web/` (`-art.webp`, `-art-800.webp`, `-logo.webp`).
+
+## 14d. Dusk theme and sticky Play bar (3 Dec 2026)
+
+**Dusk theme:** a sun/moon button in the header switches between day and dusk.
+- First visit follows the device's dark-mode setting; after a tap, the choice is remembered in the browser (`ix-theme` in localStorage).
+- A one-line script at the top of every page's `<head>` applies the theme before the page paints, so there's no flash. **New pages must copy that line.**
+- All dusk styles live in one block at the end of `ionix.css` under `[data-theme="dusk"]`. Panels stay cream; text that sits on the sky turns light. If a new cream panel shows faint text in dusk, add its class to the "Panels: dark text again" list there.
+- The 3D port on the home page switches to evening lighting (`applyTheme` in `ionix-island.js`).
+
+**Sticky Play bar:** on phones, game pages show a small bar with the game icon and a "Play Free" button once both in-page Google Play buttons are scrolled off screen. It's built by `ionix.js` from the hero's own Play link, so there's nothing to edit per page.
 
 ## 15. Issues and to-dos found
 

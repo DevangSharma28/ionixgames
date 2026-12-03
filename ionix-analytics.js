@@ -103,6 +103,7 @@
 
     // Which part of the page a link sits in: navbar, footer, or the section id
     function linkLocation(el) {
+        if (el.closest('.ix-playbar')) return 'sticky_play_bar';
         var s = el.closest('.navbar, footer, section[id]');
         if (!s) return 'page';
         if (s.classList.contains('navbar')) return 'navbar';

@@ -48,7 +48,8 @@
 
     /* ---------- Lighting ---------- */
 
-    world.add(new THREE.HemisphereLight(0xEFE8FF, 0xFFDDB8, 0.66));
+    var hemi = new THREE.HemisphereLight(0xEFE8FF, 0xFFDDB8, 0.66);
+    world.add(hemi);
 
     var sun = new THREE.DirectionalLight(0xFFEBC8, 1.0);
     sun.position.set(9, 15, 5);
@@ -64,6 +65,19 @@
     var fill = new THREE.DirectionalLight(0xC9B8FF, 0.38);
     fill.position.set(-8, 4, -6);
     world.add(fill);
+
+    // Dusk theme: cooler sky light, low warm sun, stronger violet fill
+    function applyTheme() {
+        var dusk = document.documentElement.dataset.theme === 'dusk';
+        hemi.color.setHex(dusk ? 0x9C8FD8 : 0xEFE8FF);
+        hemi.groundColor.setHex(dusk ? 0xFFB38A : 0xFFDDB8);
+        hemi.intensity = dusk ? 0.5 : 0.66;
+        sun.color.setHex(dusk ? 0xFFB98A : 0xFFEBC8);
+        sun.intensity = dusk ? 0.8 : 1.0;
+        fill.color.setHex(dusk ? 0x8F7BFF : 0xC9B8FF);
+        fill.intensity = dusk ? 0.55 : 0.38;
+    }
+    applyTheme();
 
     /* ---------- Palette ---------- */
 
@@ -1375,6 +1389,8 @@
     for (var w = 0; w < 200; w++) simulate(1 / 30);
 
     resize();
+
+    document.addEventListener('ix-theme', function () { applyTheme(); if (REDUCED) render(0); });
 
     if (REDUCED) {
         window.addEventListener('resize', function () { resize(); render(0); });

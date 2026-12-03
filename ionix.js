@@ -13,6 +13,64 @@
         } catch (e) { return null; }
     }
 
+    /* ---------- Day / dusk theme toggle (initial theme is set inline in <head>) ---------- */
+    (function () {
+        var bar = document.querySelector('.navbar .container');
+        if (!bar) return;
+        var root = document.documentElement;
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ix-theme-btn';
+        btn.innerHTML = '<span class="ix-theme-sun" aria-hidden="true"></span><span class="ix-theme-moon" aria-hidden="true"></span>';
+        function sync() {
+            var dusk = root.dataset.theme === 'dusk';
+            btn.setAttribute('aria-pressed', dusk ? 'true' : 'false');
+            btn.setAttribute('aria-label', dusk ? 'Switch to day theme' : 'Switch to dusk theme');
+            btn.title = dusk ? 'Day mode' : 'Dusk mode';
+        }
+        btn.addEventListener('click', function () {
+            var dusk = root.dataset.theme !== 'dusk';
+            if (dusk) root.dataset.theme = 'dusk'; else delete root.dataset.theme;
+            store('ix-theme', dusk ? 'dusk' : 'day');
+            sync();
+            document.dispatchEvent(new Event('ix-theme'));
+            if (typeof gtag === 'function') gtag('event', 'theme_toggle', { theme: dusk ? 'dusk' : 'day' });
+        });
+        sync();
+        bar.insertBefore(btn, bar.querySelector('.nav-toggle'));
+    })();
+
+    /* ---------- Game pages: sticky "Play" bar on phones ---------- */
+    (function () {
+        var hero = document.querySelector('.ix-gh');
+        var play = hero && hero.querySelector('.hero-actions a[href*="play.google.com"]');
+        if (!play) return;
+        var name = (hero.querySelector('.ix-gh-logo') || {}).alt || '';
+        var icon = hero.querySelector('.ix-gh-icon');
+        var bar = document.createElement('div');
+        bar.className = 'ix-playbar';
+        bar.setAttribute('aria-hidden', 'true');
+        bar.innerHTML = (icon ? '<img src="' + icon.getAttribute('src') + '" alt="" width="44" height="44">' : '') +
+            '<span class="ix-playbar-name"></span>' +
+            '<a class="btn btn-green btn-small" target="_blank" rel="noopener" tabindex="-1"><img class="ui-ico" src="UIAtlas/web/google-play.webp" alt="" width="20" height="20">Play Free</a>';
+        bar.querySelector('.ix-playbar-name').textContent = name;
+        bar.querySelector('a').href = play.href;
+        document.body.appendChild(bar);
+
+        // Show only while both in-page Play buttons are off screen
+        var targets = [hero.querySelector('.hero-actions'), document.querySelector('.ix-get-actions')].filter(Boolean);
+        var onScreen = new Set();
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) { e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target); });
+            var show = onScreen.size === 0;
+            bar.classList.toggle('show', show);
+            // Hidden bar stays out of the tab order and the accessibility tree
+            bar.setAttribute('aria-hidden', show ? 'false' : 'true');
+            bar.querySelector('a').tabIndex = show ? 0 : -1;
+        });
+        targets.forEach(function (t) { io.observe(t); });
+    })();
+
     /* ---------- Loading screen (first homepage visit per session) ---------- */
     (function () {
         var seen = false;
