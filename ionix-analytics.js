@@ -153,6 +153,11 @@
             return;
         }
 
+        if (a.pathname.indexOf('/presskit/') !== -1) {
+            track('press_kit_download', { kit: (a.pathname.match(/([^/]+)\.zip$/) || [])[1] || '', link_location: where });
+            return;
+        }
+
         if (a.hostname !== location.hostname) return; // other outbound links: GA's built-in "click" event
 
         if (where === 'navbar') {

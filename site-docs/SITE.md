@@ -368,6 +368,7 @@ Google Analytics 4 records these custom events, in addition to normal page views
 | `generate_lead` | The contact form is sent |
 | `contact_form_error` | The contact form fails to send |
 | `page_not_found` | Someone lands on the 404 page |
+| `press_kit_download` | A press kit zip is downloaded (`kit`: e.g. `idle-bakery-cafe`) — added 3 Dec 2026 |
 | `theme_toggle` | The sun/moon button switches theme (`theme`: `day` or `dusk`) — added 3 Dec 2026 |
 
 Clicks on the phone sticky "Play Free" bar on game pages count as `play_store_click` with `link_location` = `sticky_play_bar`.
@@ -543,6 +544,13 @@ A typo in the name fails the deploy and leaves the live site unchanged. Check th
 - The 3D port on the home page switches to evening lighting (`applyTheme` in `ionix-island.js`).
 
 **Sticky Play bar:** on phones, game pages show a small bar with the game icon and a "Play Free" button once both in-page Google Play buttons are scrolled off screen. It's built by `ionix.js` from the hero's own Play link, so there's nothing to edit per page.
+
+## 14e. Polish pass (3 Dec 2026)
+
+- **3D port loads last:** `index.html` loads three.js and `ionix-island.js` after the page has finished loading (when the browser is idle). The port then fades and rises in. Main-thread blocking during load dropped from about 311 ms to 195 ms (phone emulation, 4× slower CPU).
+- **Colours per game:** game pages carry `g-bakery`, `g-port` or `g-juice` on `<body>`. The accent colours (labels, outlined words, loop numbers, art shadow, CTA glow, progress bar) are set at the end of `ionix.css`. A new game page needs its own class and three colour values there.
+- **Page transitions:** pages fade into each other in Chrome, Edge and Safari 18.2+, with the header staying in place. Other browsers navigate normally. Off when the visitor prefers reduced motion.
+- **Press kit (`presskit.html`):** studio facts, a studio logo zip and one zip per game. The zips are built at deploy time by `.github/scripts/build_presskit.sh` from the full-size source art, so they don't exist when previewing locally. **When art changes, update the file list in that script and the sizes shown on the page.** Linked from every footer and listed in `sitemap.xml`.
 
 ## 15. Issues and to-dos found
 

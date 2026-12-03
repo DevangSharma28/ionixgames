@@ -45,7 +45,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500..900&display=swap">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="ionix.css">
@@ -378,6 +378,7 @@
                         <li><a href="ion-engine.html">Ion Engine</a></li>
                         <li><a href="about.html">About</a></li>
                         <li><a href="contact.html">Contact</a></li>
+                        <li><a href="presskit.html">Press kit</a></li>
                     </ul>
                 </nav>
                 <nav class="ix-foot-col" aria-label="Follow">
@@ -571,9 +572,15 @@
         })();
     </script>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
     <script src="ionix.js" defer></script>
-    <script src="ionix-island.js" defer></script>
+    <script>
+        // 3D port loads after the page is usable, so it never delays first paint or taps
+        window.addEventListener('load', function () {
+            function add(src, done) { var s = document.createElement('script'); s.src = src; s.onload = s.onerror = done; document.body.appendChild(s); }
+            function go() { add('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js', function () { add('ionix-island.js'); }); }
+            'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 1200 }) : setTimeout(go, 200);
+        });
+    </script>
 
 </body>
 

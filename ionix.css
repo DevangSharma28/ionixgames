@@ -2921,3 +2921,63 @@ a.achievement-card:hover { transform: translateY(-6px) rotate(-.4deg); box-shado
 [data-theme="dusk"] footer { --grass: #3F8F57; box-shadow: inset 0 10px 0 rgba(255, 255, 255, .1); }
 
 @media (prefers-reduced-motion: reduce) { .ix-theme-btn span { transition: none; } }
+
+/* ===========================================================
+   POLISH PASS: 3D port entrance
+=========================================================== */
+
+/* The 3D port loads after the page; it rises in instead of popping */
+#ix-world canvas { opacity: 0; transform: translateY(24px) scale(.96); transition: opacity .7s var(--ease-out), transform .9s var(--bounce); }
+#ix-world.ix-world-ready canvas { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { #ix-world canvas { transform: none; transition: opacity .3s; } }
+
+/* ---------- Game pages: each game gets its own accent ---------- */
+
+.g-bakery { --g1: #FF8FA8; --g2: #E0577A; --g-tint: rgba(255, 143, 168, .22); --sky3: #FFE0D6; }
+.g-port   { --g1: #45C3E0; --g2: #2E7FC0; --g-tint: rgba(69, 195, 224, .22); --sky3: #CFEFF6; }
+.g-juice  { --g1: #FFB43F; --g2: #F07A2B; --g-tint: rgba(255, 180, 63, .24); --sky3: #FFF0C4; }
+
+:is(.g-bakery, .g-port, .g-juice) .eyebrow { background: var(--g2); }
+:is(.g-bakery, .g-port, .g-juice) .outline-text { color: var(--g1); }
+:is(.g-bakery, .g-port, .g-juice) .ix-loop .ix-goal::before { background: var(--g1); }
+:is(.g-bakery, .g-port, .g-juice) .ix-loop .ix-goal { box-shadow: var(--pop), inset 0 -6px 0 var(--g-tint) !important; }
+:is(.g-bakery, .g-port, .g-juice) .ix-shot { box-shadow: 0 4px 0 var(--ink), 10px 14px 0 var(--g1); }
+:is(.g-bakery, .g-port, .g-juice) .ix-cta { background: radial-gradient(60% 70% at 50% 60%, var(--g-tint), transparent 70%); }
+:is(.g-bakery, .g-port, .g-juice) .scroll-progress span { background: linear-gradient(90deg, var(--g1), var(--g2)); }
+
+/* ---------- Page-to-page transitions (Chrome / Edge / Safari 18.2+; others just navigate) ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+
+    @view-transition { navigation: auto; }
+
+    /* Header stays put while the page underneath changes */
+    .navbar { view-transition-name: ix-nav; }
+
+    ::view-transition-old(root) { animation: ix-vt-out .2s ease-in both; }
+    ::view-transition-new(root) { animation: ix-vt-in .38s var(--ease-out) both; }
+
+}
+
+@keyframes ix-vt-out { to { opacity: 0; transform: translateY(-10px); } }
+@keyframes ix-vt-in { from { opacity: 0; transform: translateY(16px); } }
+
+/* ---------- Press kit ---------- */
+
+.ix-kits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.ix-kit { display: flex; flex-direction: column; padding: 0 !important; overflow: hidden; }
+.ix-kit-art { display: block; aspect-ratio: 16 / 9; overflow: hidden; border-bottom: var(--line) solid var(--ink); }
+.ix-kit-art img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--t-slow) var(--ease-out); }
+.ix-kit:hover .ix-kit-art img { transform: scale(1.05); }
+.ix-kit-body { display: flex; flex-direction: column; gap: 8px; flex: 1; padding: 20px 22px 24px; }
+.ix-kit-body h3 { margin: 0; font-size: 24px; }
+.ix-kit-body h3 a { text-decoration: none; color: inherit; }
+.ix-kit-body p { margin: 0; font-size: 15px; }
+.ix-kit-status { align-self: flex-start; padding: 3px 10px; font-family: var(--display); font-size: 13px; letter-spacing: .03em; color: #fff; background: var(--grass2); border: 2px solid var(--ink); border-radius: 999px; }
+.ix-kit-files { font-weight: 800; color: var(--ink) !important; }
+.ix-kit .btn { align-self: flex-start; margin-top: auto; }
+.ix-kit-size { margin-left: 8px; padding: 2px 8px; font-size: .78em; background: rgba(0, 0, 0, .18); border-radius: 999px; }
+#press-studio .ix-kit-actions { margin-top: 18px; }
+
+@media (max-width: 1024px) { .ix-kits { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) { .ix-kits { grid-template-columns: 1fr; } }

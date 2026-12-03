@@ -1389,6 +1389,8 @@
     for (var w = 0; w < 200; w++) simulate(1 / 30);
 
     resize();
+    // Fade the port in once its first frame exists
+    requestAnimationFrame(function () { host.classList.add('ix-world-ready'); });
 
     document.addEventListener('ix-theme', function () { applyTheme(); if (REDUCED) render(0); });
 

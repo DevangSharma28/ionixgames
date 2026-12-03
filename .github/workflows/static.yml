@@ -45,6 +45,8 @@ jobs:
           cp -R Games/web _site/Games/
           cp -R UIAtlas/web _site/UIAtlas/
           cp LOGO/logo.png LOGO/logo.webp LOGO/favicon.png LOGO/apple-touch-icon.png LOGO/social-card.jpg _site/LOGO/
+      - name: Build press kit zips
+        run: bash .github/scripts/build_presskit.sh _site
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
