@@ -579,7 +579,7 @@ A typo in the name fails the deploy and leaves the live site unchanged. Check th
 ## 14g. New game art (3 Dec 2026)
 
 - **Port Empire:** banner/card background is the logo-free aerial view (`Art without logo/PortLandArt2.png`); icon from `MainGameIcon.png`. The gallery is a swipeable strip of the 6 logo-free pieces from `Art without logo/` (`Games/web/port-empire-cargo-tycoon-clean-*.webp`); the branded versions are in the press kit.
-- **Idle Bakery Cafe:** icon from `mainIcon.png`; gallery shows `LandscapeGAMES.png` and `PortraitGAMES.png`. The banner keeps the previous background: the new landscape has the logo painted on the right and the chef on the left, where the site's own logo and text sit. **A logo-free version of the new Bakery landscape** would let it replace the banner too.
+- **Idle Bakery Cafe:** icon from `mainIcon.png`; gallery shows the branded landscape and portrait (`Games/web/idle-bakery-cafe-land-1.webp`, `-port-1.webp`). The source PNGs are now the logo-free versions (`Gemini_Generated_Image_6ctf…-clean.png` landscape, `Gemini_Generated_Image_95797o…-clean.png` portrait), which the press kit uses. The banner keeps the previous background: even logo-free, the new landscape has the chef on the left, where the site's own logo and text sit.
 - **Every gallery picture opens big** on tap (arrows, swipe, Esc to close).
 - Art painted with a logo should only go in galleries; banners and cards add their own logo on top. Banner backgrounds need logo-free 16:9 art.
 
