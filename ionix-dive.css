@@ -661,6 +661,8 @@
     .dv-car-ctrl { gap: 10px; }
     .dv-car-ctrl .btn { min-width: 0; }
     .dv-fish.f3 { display: none; }
+    /* ionix.css flattens all cards on phones; the carousel needs its slide back so side cards peek */
+    .ix-cards.is-carousel .ix-card { transform: translateX(calc(var(--o, 0) * 80%)) translateZ(calc(var(--a, 0) * -200px)) rotateY(calc(var(--o, 0) * -32deg)) !important; }
     .ix-dive .ix-cta { padding-bottom: 220px !important; }
 
 }

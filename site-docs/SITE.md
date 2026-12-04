@@ -500,6 +500,7 @@ New art: `Games/web/*-key-2.webp` (converted from the unused source art in each 
 - **Hero:** layered sky behind the 3D port (`.ix-sky`): a sun, two distant islands, a sea horizon with moving waves, and a soft shadow pad under the port. The layers follow the mouse on desktop (`ionix.js`, CSS vars `--px` / `--py`).
 - **Port lighting** (`ionix-island.js`): lavender hemisphere light, warmer sun and a violet rim light so the model matches the page's sky.
 - **Phones:** the intro paragraph is hidden (the tagline says the same thing), the two buttons sit side by side, and the 3D port fits fully on the first screen at 360–430 px wide.
+- **Phone header:** below 430 px the coin pill drops its "+3/s" rate and can shrink, so the menu button stays on screen however many coins someone collects; below 340 px the coin pill is hidden. The Lineup carousel keeps its side cards peeking on phones.
 - **Lineup:** four poster cards (`.ix-cards`) on a cream band with a cloud-shaped top edge.
 - **Engine teaser:** a night-sky panel with stars.
 - **Feel Lab:** the phone stands on a podium in front of a rotating sunburst.

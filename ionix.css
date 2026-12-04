@@ -1173,6 +1173,7 @@ section { padding: 96px 0; }
     text-shadow: 0 2px 0 var(--ink);
 
 }
+@media (max-width: 560px) { .ix-term-bar { flex-wrap: wrap; gap: 2px 12px; font-size: 13px; } }
 
 .ix-term pre { margin: 0; padding: 20px 22px 24px; min-height: 250px; white-space: pre-wrap; font: inherit; }
 .ix-term .k { color: #BBA8F0; }
@@ -2487,6 +2488,7 @@ a.achievement-card:hover { transform: translateY(-6px) rotate(-.4deg); box-shado
 
 .ix-crumbs { margin-bottom: 18px; font-family: var(--display); font-size: 15px; letter-spacing: .03em; color: var(--ink2); }
 .ix-crumbs a { color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--gold); }
+[data-theme="dusk"] .ix-crumbs a { color: #fff; }
 
 .ix-gh-stage {
 
@@ -3128,6 +3130,16 @@ img.ix-fade.ix-in { opacity: 1; }
     .ix-sound-btn, .ix-theme-btn { width: 38px; height: 38px; }
 
 }
+/* The coin count grows as people play; keep the menu button on screen however big it gets */
+@media (max-width: 430px) {
+
+    .ix-wallet { min-width: 0; margin-right: 6px; }
+    .ix-wallet .ix-pill { min-width: 0; overflow: hidden; }
+    .ix-rate { display: none; }
+    .ix-sound-btn + .ix-theme-btn { margin: 0 6px 0 4px; }
+
+}
+@media (max-width: 340px) { .ix-wallet { display: none; } }
 
 /* ===========================================================
    ART REEL + LIGHTBOX (game pages)
