@@ -568,10 +568,9 @@
 
 .dv-all { margin-top: 34px; }
 
-/* ---------- Deep: feel lab + engine ---------- */
+/* ---------- Deep: feel lab ---------- */
 
 .ix-dive #feel-lab .phone-frame { box-shadow: 0 10px 0 var(--ink), 0 0 80px rgba(120, 220, 255, .35), inset 0 -8px 0 var(--violet2) !important; }
-.ix-dive #engine-teaser .ix-engine { box-shadow: 0 8px 0 var(--ink), 0 0 90px rgba(130, 110, 255, .3); }
 
 /* ---------- Seabed: contact + footer on the sand ---------- */
 

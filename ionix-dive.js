@@ -95,7 +95,6 @@
             '.dv-sea .section-header',
             '#featured-games .ix-cards, .dv-car-ctrl, .dv-all',
             '.ix-spec, #feel-lab .hero-visual',
-            '#engine-teaser .ix-term',
             // buttons own their transform (hover lift, magnetic pull), so reveal their wrappers instead
             '.ix-cta .eyebrow, .ix-cta h2'
         ];

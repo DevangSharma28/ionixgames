@@ -1145,7 +1145,6 @@ section { padding: 96px 0; }
 }
 
 /* Engine terminal → game dialog */
-.ix-engine { display: grid; grid-template-columns: 1fr 1.1fr; gap: 60px; align-items: center; }
 
 .ix-term {
 
@@ -1409,7 +1408,7 @@ section { padding: 96px 0; }
     .ix-offer-grid { grid-template-columns: repeat(2, 1fr); }
     .ix-game { grid-template-columns: 76px 1fr auto; }
     .ix-game p { display: none; }
-    .ix-lab, .ix-engine { grid-template-columns: 1fr; gap: 50px; }
+    .ix-lab { grid-template-columns: 1fr; gap: 50px; }
     .ix-lab .hero-visual { justify-self: center; }
     .legal-layout { grid-template-columns: minmax(0, 1fr); }
     .legal-toc { position: static; }
@@ -1886,33 +1885,9 @@ a.achievement-card:hover { transform: translateY(-6px) rotate(-.4deg); box-shado
 
 }
 
-/* ---------- Ion Engine page ---------- */
-
-.ix-engine-status { list-style: none; margin: 30px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
-
-.ix-engine-status li {
-
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 14px;
-    background: #fff;
-    border: 2px solid var(--ink);
-    border-radius: 999px;
-    box-shadow: var(--pop-sm);
-    font-family: var(--display);
-    font-size: 14px;
-    letter-spacing: .03em;
-    color: var(--ink);
-
-}
-
-.ix-engine-status .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); border: 2px solid var(--ink); }
-.ix-engine-status .dot-live { background: var(--grass); animation: ix-pulse 1.8s ease-in-out infinite; }
 
 @keyframes ix-pulse { 50% { box-shadow: 0 0 0 5px rgba(108, 200, 122, .35); } }
 
-#engine-why .section-header p + p { margin-top: 14px; }
 
 .ix-goals { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 .ix-goal { padding: 26px 22px !important; }
@@ -2104,7 +2079,7 @@ a.achievement-card:hover { transform: translateY(-6px) rotate(-.4deg); box-shado
 
 @media (prefers-reduced-motion: reduce) {
 
-    .ix-lost-crate, .ix-engine-status .dot-live { animation: none; }
+    .ix-lost-crate { animation: none; }
 
 }
 
@@ -2296,28 +2271,8 @@ a.achievement-card:hover { transform: translateY(-6px) rotate(-.4deg); box-shado
 
 }
 
-/* ---------- Engine teaser: night workshop panel ---------- */
 
-#engine-teaser .ix-engine {
 
-    padding: clamp(26px, 4.5vw, 60px);
-    border: var(--line) solid var(--ink);
-    border-radius: 36px;
-    box-shadow: 0 8px 0 var(--ink);
-    background:
-        radial-gradient(circle at 12% 20%, #fff 0 1.5px, transparent 2px),
-        radial-gradient(circle at 32% 72%, #fff 0 1px, transparent 1.5px),
-        radial-gradient(circle at 58% 14%, #FFE7A8 0 2px, transparent 2.5px),
-        radial-gradient(circle at 84% 38%, #fff 0 1.2px, transparent 1.7px),
-        radial-gradient(circle at 46% 46%, #fff 0 1px, transparent 1.5px),
-        radial-gradient(circle at 92% 84%, #fff 0 1.5px, transparent 2px),
-        radial-gradient(ellipse at 80% 0%, rgba(138, 111, 209, .55), transparent 60%),
-        linear-gradient(160deg, #3A2E5C, #2A2140);
-
-}
-
-#engine-teaser .section-header p { color: #DDD3F5; }
-#engine-teaser .ix-term { box-shadow: 0 8px 0 #1B1430 !important; border-color: #1B1430 !important; }
 
 /* ---------- Featured banner: taller, more cinematic ---------- */
 
@@ -2504,6 +2459,8 @@ a.achievement-card:hover { transform: translateY(-6px) rotate(-.4deg); box-shado
 
 }
 
+.ix-gh-link { cursor: pointer; }
+.ix-gh-pic { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
 .ix-gh-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; animation: ix-kenburns 22s ease-in-out infinite alternate; }
 
 .ix-gh-stage::before {
@@ -2612,12 +2569,19 @@ a.achievement-card:hover { transform: translateY(-6px) rotate(-.4deg); box-shado
 
 @media (max-width: 760px) {
 
-    .ix-gh { padding-top: 90px !important; }
-    .ix-gh-stage { min-height: 0; padding-top: 52vw; }
-    .ix-gh-stage::before { background: linear-gradient(0deg, rgba(47, 37, 69, .95) 0%, rgba(47, 37, 69, .75) 55%, transparent 100%); }
-    .ix-gh-icon { width: 64px; height: 64px; }
-    .ix-gh-body p { font-size: 17px; }
-    .ix-gh-body .btn { width: 100%; justify-content: center; }
+    /* Phone: portrait art, whole hero (logo + Install / Play buttons) fits the first screen */
+    .ix-gh { padding: 12px 0 28px !important; }
+    .ix-crumbs { margin-bottom: 10px; font-size: 13px; }
+    .ix-gh-stage { min-height: 0; height: calc(100svh - 136px); min-height: 520px; max-height: 760px; border-radius: 26px; }
+    .ix-gh-stage::before { background: linear-gradient(0deg, rgba(47, 37, 69, .96) 0%, rgba(47, 37, 69, .8) 34%, transparent 58%); }
+    .ix-gh-body { width: 100%; max-width: none; padding: 18px 16px 18px; text-align: center; }
+    .ix-gh-icon { display: none; }
+    .ix-gh-body h1 { margin: 0 0 4px; }
+    .ix-gh-logo { max-width: min(260px, 70vw); }
+    .ix-gh-body .ix-status { font-size: 13px; }
+    .ix-gh-body p { font-size: 15px; margin: 8px 0 14px; }
+    .ix-gh-body .hero-actions { gap: 8px; }
+    .ix-gh-body .btn { width: 100%; justify-content: center; padding-top: 11px; padding-bottom: 11px; font-size: 16px; white-space: nowrap; }
 
 }
 
@@ -2849,7 +2813,7 @@ a.achievement-card:hover { transform: translateY(-6px) rotate(-.4deg); box-shado
 /* Panels: dark text again */
 [data-theme="dusk"] :is(.card, .project-card, .unity-card, .skill-card, .achievement-card, .process-card, .contact-card, .resume-card,
     .ix-offer, .ix-term, .ix-card, .nav-dropdown, .ix-playbar, .ix-consent, .legal-body, .legal-toc, .ix-spec, .ix-game, .ix-road li, .about-facts, form,
-    .ix-hero-row p, .ix-metrics, .hero-tag, .ix-engine-status li, .ix-topics, .ix-get-plats, .ix-lost-cloud, .legal-date) {
+    .ix-hero-row p, .ix-metrics, .hero-tag, .ix-topics, .ix-get-plats, .ix-lost-cloud, .legal-date) {
 
     --text2: #5C5078;
     --ink2: #463A63;

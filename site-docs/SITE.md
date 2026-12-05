@@ -342,7 +342,7 @@ The page also contains structured data (`MobileApplication`) for Juice King Tyco
 | Game | Genre | Status | Google Play | CrazyGames | Where it appears |
 |---|---|---|---|---|---|
 | **Juice King Tycoon** | Idle tycoon | Live | [com.ionixgames.juicekingtycoon](https://play.google.com/store/apps/details?id=com.ionixgames.juicekingtycoon) | listed as a platform (no link yet) | Home lineup, Games grid, footer |
-| **Idle Bakery Cafe** | Idle tycoon | Live (featured) | [com.ionixgames.idlebakerycafe](https://play.google.com/store/apps/details?id=com.ionixgames.idlebakerycafe) | [Play on CrazyGames](https://www.crazygames.com/game/idle-bakery-cafe?bypassCache=tga1t&utm_source=copy_link&utm_medium=share_game) | Home banner + lineup, Games poster + grid |
+| **Idle Bakery Cafe** | Idle tycoon | Live (featured) | [com.ionixgames.idlebakerycafe](https://play.google.com/store/apps/details?id=com.ionixgames.idlebakerycafe) | [Play on CrazyGames](https://www.crazygames.com/game/idle-bakery-cafe) | Home banner + lineup, Games poster + grid |
 | **Port Empire Cargo Tycoon** | Idle tycoon | Coming soon | — | — | Home lineup, Games grid; inspired the home page 3D port |
 | **Fishing King Tycoon** | Idle tycoon | Coming soon | — | — | Home lineup, Games grid (no art yet) |
 

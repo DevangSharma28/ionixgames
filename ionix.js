@@ -179,6 +179,18 @@
         });
     })();
 
+    /* ---------- Game pages: tapping anywhere on the hero art opens the store (first hero button) ---------- */
+    (function () {
+        var stage = document.querySelector('.ix-gh-stage');
+        var store = stage && stage.querySelector('.hero-actions a');
+        if (!store) return;
+        stage.classList.add('ix-gh-link');
+        stage.addEventListener('click', function (e) {
+            if (e.target.closest('a, button') || (window.getSelection && String(window.getSelection()))) return;
+            store.click();
+        });
+    })();
+
     /* ---------- Game pages: sticky "Play" bar on phones ---------- */
     (function () {
         var hero = document.querySelector('.ix-gh');
@@ -312,34 +324,6 @@
             render();
             store('ix-coins', String(Math.floor(coins)));
         }, 1000);
-    })();
-
-    /* ---------- Terminal typing (engine teaser) ---------- */
-    (function () {
-        var pre = document.getElementById('ix-term-out');
-        if (!pre) return;
-        var lines = [
-            '<span class="k">$</span> ion init <span class="g">juice-king-tycoon</span>',
-            '<span class="o">›</span> scaffolding scene graph ......... <span class="g">ok</span>',
-            '<span class="o">›</span> compiling shaders ............... <span class="g">ok</span>',
-            '<span class="o">›</span> hot-reload bridge ............... <span class="g">live</span>',
-            '<span class="k">$</span> ion build --target <span class="g">web,pc,mobile</span>',
-            '<span class="o">›</span> packaging builds ................ <span class="g">ok</span>',
-            '<span class="g">✔ concept preview — engine in development</span> <span class="cursor"></span>'
-        ];
-        if (REDUCED) { pre.innerHTML = lines.join('\n'); return; }
-        var started = false;
-        var io = new IntersectionObserver(function (en) {
-            if (!en[0].isIntersecting || started) return;
-            started = true;
-            var i = 0;
-            (function next() {
-                pre.innerHTML = lines.slice(0, i + 1).join('\n');
-                i++;
-                if (i < lines.length) setTimeout(next, 420);
-            })();
-        }, { threshold: .4 });
-        io.observe(pre);
     })();
 
     /* ---------- Legal TOC: highlight current section ---------- */
