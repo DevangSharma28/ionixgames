@@ -32,18 +32,23 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Setup Pages
+        id: pages
         uses: actions/configure-pages@v5
       - name: Apply featured game from featured.json
         # Fails the deploy on an unknown game name, so the live site is never left broken
         run: python3 .github/scripts/apply_featured.py
       - name: Build site folder
+        env:
+          PAGES_BASE: ${{ steps.pages.outputs.base_path }}
         # Publish only what pages load: source art (full-size PNGs, atlas) stays in the repo
         run: |
           mkdir _site
           cp *.html *.css *.js robots.txt sitemap.xml _site/
+          sed -i "s|<base href=\"/\">|<base href=\"${PAGES_BASE}/\">|" _site/404.html
           mkdir -p _site/Games _site/UIAtlas _site/LOGO
           cp -R Games/web _site/Games/
           cp -R UIAtlas/web _site/UIAtlas/
+          cp -R vendor _site/
           cp LOGO/logo.png LOGO/logo.webp LOGO/favicon.png LOGO/apple-touch-icon.png LOGO/social-card.jpg _site/LOGO/
       - name: Build press kit zips
         run: bash .github/scripts/build_presskit.sh _site

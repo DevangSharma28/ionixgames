@@ -43,9 +43,7 @@
     <link rel="icon" type="image/png" href="LOGO/favicon.png">
     <link rel="apple-touch-icon" href="LOGO/apple-touch-icon.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500..900&display=swap">
+    <link rel="preload" href="vendor/fonts/lilitaone-latin.woff2" as="font" type="font/woff2" crossorigin>
     <!-- featured:preload -->
     <link rel="preload" as="image" href="Games/web/idle-bakery-cafe-art.webp" imagesrcset="Games/web/idle-bakery-cafe-art-800.webp 800w, Games/web/idle-bakery-cafe-art.webp 1100w" imagesizes="(max-width: 760px) 100vw, 1200px" fetchpriority="high">
     <!-- /featured:preload -->
@@ -197,13 +195,15 @@
                     </article>
                     <article class="project-card project-card-text">
                         <div class="game-art">
-                            <img class="game-bg" src="Games/web/coming-soon-art-800.webp" srcset="Games/web/coming-soon-art-800.webp 800w, Games/web/coming-soon-art.webp 1100w" sizes="(max-width: 760px) 100vw, 600px" alt="Coming soon from iONiX Games" width="800" height="450" loading="lazy" decoding="async">
+                            <img class="game-bg" src="Games/web/harbor-king-art-800.webp" alt="Harbor King key art — a fisherman in a rowboat off a sunny island harbor" width="800" height="450" loading="lazy" decoding="async">
+                            <img class="game-logo" src="Games/web/harbor-king-logo.webp" alt="Harbor King logo" width="640" height="237" loading="lazy" decoding="async">
                         </div>
                         <div class="project-body">
                             <span class="project-tag">Idle Tycoon · Coming Soon</span>
-                            <h3>Fishing King Tycoon</h3>
-                            <p>Cast, catch, and upgrade your way from a lone fishing boat to king of the seas.</p>
-                            <div class="project-stats"><span><img class="ui-ico" src="UIAtlas/web/hourglass.webp" alt="" width="20" height="20">In development</span></div>
+                            <h3><a href="harbor-king.html" class="ix-title-link">Harbor King</a></h3>
+                            <p>Start with one little boat, reel in the catch, and grow a sleepy island harbor into a bustling fishing town.</p>
+                            <div class="project-stats"><span><img class="ui-ico" src="UIAtlas/web/hourglass.webp" alt="" width="20" height="20">Google Play · coming soon</span></div>
+                            <p style="margin-top:18px"><a href="harbor-king.html" class="btn btn-outline btn-small">Game Details</a></p>
                         </div>
                     </article>
                 </div>

@@ -22,7 +22,7 @@
         anchors = Array.prototype.map.call(document.querySelectorAll('[data-depth]'), function (el) {
             return { y: el.getBoundingClientRect().top + window.scrollY - half, m: +el.getAttribute('data-depth') };
         }).sort(function (a, b) { return a.y - b.y; });
-        if (anchors.length) anchors[0].y = Math.min(anchors[0].y, 0);
+        if (anchors.length) anchors[0].y = 0;
     }
 
     function depthAt(y) {
@@ -65,10 +65,11 @@
             var r = under.getBoundingClientRect();
             var span = under.offsetHeight - window.innerHeight;
             var p = span > 0 ? clamp(-r.top / span, 0, 1) : 1;
-            // water is already a fifth of the way up when the stage pins, covers the screen by halfway,
+            // water is already half way up when the stage pins (no empty screen), covers it by a third,
             // then the story rises in
-            under.style.setProperty('--fill', (0.2 + 0.8 * clamp(p / 0.5, 0, 1)).toFixed(4));
-            under.style.setProperty('--reveal', clamp((p - 0.42) / 0.3, 0, 1).toFixed(4));
+            under.style.setProperty('--fill', (0.7 + 0.3 * clamp(p / 0.3, 0, 1)).toFixed(4));
+            under.style.setProperty('--descent', p.toFixed(4));
+            under.style.setProperty('--reveal', clamp((p - 0.25) / 0.25, 0, 1).toFixed(4));
         }
     }
 
@@ -114,6 +115,98 @@
             });
         }, { rootMargin: '0px 0px -12% 0px' });
         els.forEach(function (el) { io.observe(el); });
+    })();
+
+    /* ---------- Echo Reef ---------- */
+    (function () {
+        var reef = document.querySelector('.reef-window');
+        if (!reef) return;
+
+        var wildlife = {
+            ray: ['Lantern Ray', 'Two amber lights skim the coral. The ray banks, and its shadow rolls across the sand.'],
+            glassbell: ['Glassbell', 'A pink bell opens in the current. Its trailing threads keep glowing long after it drifts past.'],
+            starback: ['Starback Whale', 'A constellation moves against the current. Then an enormous tail lifts out of the dark.']
+        };
+        var records = Array.from(reef.querySelectorAll('[data-record]'));
+        var signals = Array.from(reef.querySelectorAll('[data-echo]'));
+        var animals = reef.querySelectorAll('[data-animal]');
+        var echoes = reef.querySelector('.reef-echoes');
+        var finale = reef.querySelector('.reef-finale');
+        var ping = reef.querySelector('.reef-ping');
+        var found = new Set();
+        try {
+            var saved = JSON.parse(localStorage.getItem('ix-reef-log'));
+            if (Array.isArray(saved)) records.forEach(function (record) {
+                if (saved.includes(record.dataset.record)) found.add(record.dataset.record);
+            });
+        } catch (e) { /* The log also works in memory. */ }
+
+        function show(mode, id, heading, note) {
+            reef.dataset.mode = mode;
+            echoes.hidden = mode !== 'scanning';
+            ping.setAttribute('aria-expanded', String(!echoes.hidden));
+            ping.querySelector('span').textContent = echoes.hidden ? 'Ping sonar' : 'End scan';
+            animals.forEach(function (animal) {
+                animal.classList.toggle('is-visible', animal.dataset.animal === id);
+            });
+            records.forEach(function (record) {
+                var key = record.dataset.record;
+                if (!found.has(key)) return;
+                if (record.disabled) {
+                    record.disabled = false;
+                    record.textContent = '';
+                    record.style.backgroundImage = 'url("' + reef.querySelector('[data-animal="' + key + '"]').getAttribute('src') + '")';
+                    record.title = 'Recall ' + wildlife[key][0];
+                    record.setAttribute('aria-label', record.title);
+                }
+                record.setAttribute('aria-pressed', String(key === id));
+            });
+            reef.querySelector('#reef-count').textContent = found.size + ' / ' + records.length;
+            finale.hidden = found.size < records.length;
+            if (heading) {
+                reef.querySelector('#reef-name').textContent = heading;
+                reef.querySelector('#reef-note').textContent = note;
+            }
+        }
+
+        ping.addEventListener('click', function (event) {
+            if (!echoes.hidden) {
+                show('idle', null, 'Listening again.', 'Send another pulse whenever you’re ready.');
+                return;
+            }
+            show('scanning', null, 'Three echoes returned.', 'Choose a signal in the reef, current or trench.');
+            if (window.ixSfx) window.ixSfx('sonar');
+            if (event.detail === 0) (signals.find(function (signal) {
+                return !found.has(signal.dataset.echo);
+            }) || signals[0]).focus();
+        });
+        signals.forEach(function (signal) {
+            signal.addEventListener('click', function (event) {
+                var id = signal.dataset.echo;
+                found.add(id);
+                try { localStorage.setItem('ix-reef-log', JSON.stringify(Array.from(found))); } catch (e) { /* Private browsing. */ }
+                show('sighting', id, wildlife[id][0], wildlife[id][1]);
+                if (window.ixSfx) window.ixSfx('chime');
+                if (event.detail === 0) ping.focus();
+            });
+        });
+        records.forEach(function (record) {
+            record.addEventListener('click', function () {
+                var id = record.dataset.record;
+                show('sighting', id, wildlife[id][0], wildlife[id][1]);
+            });
+        });
+        finale.addEventListener('click', function () {
+            show('finale', null, 'The reef is awake.', 'Lanterns below, stars above. All three drift into the beam together.');
+            if (window.ixSfx) window.ixSfx('chime');
+        });
+        show('idle', null);
+        reef.querySelector('.reef-deck').hidden = false;
+        if (!REDUCED && 'IntersectionObserver' in window) {
+            new IntersectionObserver(function (entries) {
+                reef.classList.toggle('in-water', entries[0].isIntersecting);
+            }).observe(reef);
+        }
     })();
 
     /* ---------- Particles ---------- */
@@ -241,7 +334,7 @@
                 if (far) c.setAttribute('tabindex', '-1'); else c.removeAttribute('tabindex');
             });
             dots.forEach(function (d, k) { d.setAttribute('aria-current', k === active ? 'true' : 'false'); });
-            if (announce && live) live.textContent = name(cards[active]) + ', ' + (active + 1) + ' of ' + n;
+            if (live) live.textContent = (active + 1) + ' / ' + n + ' · ' + name(cards[active]);
             if (announce && window.ixTrack) window.ixTrack('lineup_carousel', { game: name(cards[active]) });
         }
 
@@ -282,6 +375,7 @@
 
         track.classList.add('is-carousel');
         ctrl.hidden = false;
+        if (live) live.hidden = false;
         set(0, false);
     })();
 })();

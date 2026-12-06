@@ -50,7 +50,7 @@ kit juice-king-tycoon \
 kit idle-bakery-cafe \
     "idle-bakery-cafe-logo.png=Games/IdleBakeryCafe/ChatGPT Image Jun 22, 2026, 04_16_26 PM.png" \
     "idle-bakery-cafe-icon.png=Games/IdleBakeryCafe/mainIcon.png" \
-    "idle-bakery-cafe-landscape.png=Games/IdleBakeryCafe/Gemini_Generated_Image_6ctf616ctf616ctf-clean.png" \
-    "idle-bakery-cafe-portrait.png=Games/IdleBakeryCafe/Gemini_Generated_Image_95797o95797o9579-clean.png"
+    "idle-bakery-cafe-landscape.png=Games/IdleBakeryCafe/Art01Landscape.png" \
+    "idle-bakery-cafe-portrait.png=Games/IdleBakeryCafe/Art01Portrait.png"
 
 ls -la "$OUT"

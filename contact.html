@@ -43,9 +43,7 @@
     <link rel="icon" type="image/png" href="LOGO/favicon.png">
     <link rel="apple-touch-icon" href="LOGO/apple-touch-icon.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500..900&display=swap">
+    <link rel="preload" href="vendor/fonts/lilitaone-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="ionix.css">
 </head>
@@ -237,7 +235,6 @@
             var form = document.getElementById('contact-form');
             var status = document.getElementById('form-status');
             if (!form) return;
-            var loadedAt = Date.now();
             var subject = document.getElementById('subject');
             var topics = form.querySelectorAll('[data-topic]');
             function pick(t) {
@@ -257,8 +254,7 @@
             form.addEventListener('submit', function (e) {
                 e.preventDefault();
                 var data = new FormData(form);
-                // Bots fill the hidden field or submit instantly: fake success, send nothing
-                if (data.get('website') || Date.now() - loadedAt < 3000) {
+                if (data.get('website')) {
                     form.reset();
                     status.textContent = 'Message submitted. If you don\'t hear back within 3 business days, email ionixgames26@gmail.com.';
                     return;

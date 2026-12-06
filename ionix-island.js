@@ -1312,7 +1312,7 @@
         renderer.setSize(w, h, false);
         camera.aspect = w / h;
         var side = !STACKED.matches;
-        var az = 0.98, el = 0.6, R = 7.4;
+        var az = 0.98, el = 0.6, R = 7.9;
         var tanV = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)), tanH = tanV * camera.aspect;
         var dist = side ? Math.max(R / (tanH * 0.5), R * 1.0 / tanV) : Math.max(R / (tanH * 1.04), R * 0.76 / tanV);
         camera.position.set(Math.sin(az) * Math.cos(el) * dist, Math.sin(el) * dist, Math.cos(az) * Math.cos(el) * dist);
@@ -1348,19 +1348,29 @@
         return hit.length ? hit[0] : null;
     }
 
-    renderer.domElement.addEventListener('click', function (e) {
-        var hit = pick(e);
-        if (!hit) return;
+    function collect(p, clientX, clientY) {
         squash = 1;
         boost = 1; // rush hour: the whole port speeds up, then eases back
         taps++;
         if (window.ixSfx) window.ixSfx('coin', taps);
         if (hint) { hint.classList.remove('show'); setTimeout(function () { if (hint) { hint.remove(); hint = null; } }, 400); }
-        var p = world.worldToLocal(hit.point.clone());
         for (var i = 0; i < 3; i++) popCoin(p.x + (i - 1) * 0.3, Math.max(0.4, p.y), p.z, i * 0.06);
         if (REDUCED) render(0);
-        if (window.ixAddCoins) window.ixAddCoins(25, e.clientX, e.clientY);
+        if (window.ixAddCoins) window.ixAddCoins(25, clientX, clientY);
         if (window.ixTrack) window.ixTrack('island_tap', {}, true);
+    }
+
+    renderer.domElement.addEventListener('click', function (e) {
+        var hit = pick(e);
+        if (hit) collect(world.worldToLocal(hit.point.clone()), e.clientX, e.clientY);
+    });
+    host.setAttribute('role', 'button');
+    host.setAttribute('aria-label', 'Collect 25 coins at the floating port');
+    host.tabIndex = 0;
+    host.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        e.preventDefault();
+        if (!e.repeat && !renderer.getContext().isContextLost()) collect(new THREE.Vector3(0, 1, 0));
     });
 
     renderer.domElement.addEventListener('pointermove', function (e) {
@@ -1395,11 +1405,13 @@
 
     resize();
     // Fade the port in once its first frame exists
-    requestAnimationFrame(function () { host.classList.add('ix-world-ready'); });
+    requestAnimationFrame(function () {
+        if (!renderer.getContext().isContextLost()) host.classList.add('ix-world-ready');
+    });
 
     // "Tap the port" hint, pinned above the model; gone after the first tap or a few seconds
     setTimeout(function () {
-        if (taps) return;
+        if (taps || renderer.getContext().isContextLost()) return;
         var v = new THREE.Vector3(-0.5, 3.4, 0).applyMatrix4(world.matrixWorld).project(camera);
         if (Math.abs(v.x) > 1 || Math.abs(v.y) > 1) return;
         hint = document.createElement('span');
@@ -1414,6 +1426,26 @@
     }, 1800);
 
     document.addEventListener('ix-theme', function () { applyTheme(); if (REDUCED) render(0); });
+
+    renderer.domElement.addEventListener('webglcontextlost', function (e) {
+        e.preventDefault();
+        cancelAnimationFrame(raf);
+        host.classList.remove('ix-world-ready');
+        host.removeAttribute('tabindex');
+        host.setAttribute('role', 'img');
+        host.setAttribute('aria-label', 'A floating cargo port with ships, cranes and container trucks');
+        if (hint) hint.remove();
+    });
+    renderer.domElement.addEventListener('webglcontextrestored', function () {
+        resize();
+        render(0);
+        host.classList.add('ix-world-ready');
+        host.tabIndex = 0;
+        host.setAttribute('role', 'button');
+        host.setAttribute('aria-label', 'Collect 25 coins at the floating port');
+        last = 0;
+        if (!REDUCED) raf = requestAnimationFrame(loop);
+    });
 
     if (REDUCED) {
         window.addEventListener('resize', function () { resize(); render(0); });
@@ -1455,11 +1487,6 @@
         boost = Math.max(0, boost - dt * 0.45);
         render(elapsed);
     }
-
-    renderer.domElement.addEventListener('webglcontextlost', function (e) {
-        e.preventDefault();
-        cancelAnimationFrame(raf);
-    });
 
     raf = requestAnimationFrame(loop);
 

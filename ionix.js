@@ -79,6 +79,10 @@
 
         var SFX = {
             pop: function () { tone(480, 860, 0.09, 'triangle', 0.09); },
+            sonar: function () {
+                tone(780, 705, 0.28, 'sine', 0.07);
+                tone(735, 700, 0.3, 'sine', 0.025, 0.29);
+            },
             coin: function (n) { var k = Math.pow(1.06, Math.min((n || 1) - 1, 8)); tone(1320 * k, 1320 * k, 0.06, 'square', 0.035); tone(1760 * k, 1760 * k, 0.16, 'square', 0.035, 0.055); },
             chime: function () { tone(660, 990, 0.18, 'sine', 0.08); tone(990, 1320, 0.24, 'sine', 0.06, 0.09); }
         };
@@ -182,7 +186,7 @@
     /* ---------- Game pages: tapping anywhere on the hero art opens the store (first hero button) ---------- */
     (function () {
         var stage = document.querySelector('.ix-gh-stage');
-        var store = stage && stage.querySelector('.hero-actions a');
+        var store = stage && stage.querySelector('.hero-actions a[href*="play.google.com"], .hero-actions a[href*="crazygames.com"]');
         if (!store) return;
         stage.classList.add('ix-gh-link');
         stage.addEventListener('click', function (e) {
@@ -220,44 +224,6 @@
             bar.querySelector('a').tabIndex = show ? 0 : -1;
         });
         targets.forEach(function (t) { io.observe(t); });
-    })();
-
-    /* ---------- Loading screen (first homepage visit per session) ---------- */
-    (function () {
-        var seen = false;
-        try { seen = sessionStorage.getItem('ix-booted') === '1'; } catch (e) {}
-        if (REDUCED || seen || !document.getElementById('ix-world')) return;
-        try { sessionStorage.setItem('ix-booted', '1'); } catch (e) {}
-
-        var boot = document.createElement('div');
-        boot.className = 'ix-boot';
-        boot.setAttribute('aria-hidden', 'true');
-        boot.innerHTML = '<div class="ix-boot-pct">0%</div><div class="ix-boot-bar"><i></i></div><div>Building your port…</div>';
-        document.body.appendChild(boot);
-
-        var pct = boot.querySelector('.ix-boot-pct');
-        var bar = boot.querySelector('.ix-boot-bar i');
-        var start = null, DURATION = 1200;
-
-        function step(ts) {
-            if (!start) start = ts;
-            var t = Math.min(1, (ts - start) / DURATION);
-            var v = Math.round((1 - Math.pow(1 - t, 3)) * 100);
-            pct.textContent = v + '%';
-            bar.style.width = v + '%';
-            if (t < 1) { requestAnimationFrame(step); return; }
-            setTimeout(function () {
-                boot.classList.add('done');
-                setTimeout(function () { boot.remove(); }, 700);
-            }, 150);
-        }
-        requestAnimationFrame(step);
-
-        // Safety net: never let the loader block the page
-        setTimeout(function () {
-            boot.classList.add('done');
-            setTimeout(function () { boot.remove(); }, 700);
-        }, 2600);
     })();
 
     /* ---------- Idle wallet: coins tick up, click for bonus ---------- */
@@ -405,6 +371,56 @@
         els.forEach(function (el) { io.observe(el); });
     })();
 
+    /* ---------- Home hero: game showcase (auto-advance, tabs, swipe) ---------- */
+    (function () {
+        var show = document.querySelector('.ix-show');
+        if (!show) return;
+        var slides = show.querySelectorAll('.sc-slide'), tabs = show.querySelectorAll('.sc-tab');
+        var TIME = 6000, cur = 0, timer = null, paused = false;
+        show.style.setProperty('--sc-time', TIME / 1000 + 's');
+        function go(n) {
+            n = (n + slides.length) % slides.length;
+            slides.forEach(function (s, i) {
+                var on = i === n;
+                s.classList.toggle('is-on', on);
+                s.setAttribute('aria-hidden', on ? 'false' : 'true');
+                s.querySelectorAll('a').forEach(function (a) { a.tabIndex = on ? 0 : -1; });
+                // lazy images on hidden slides: start loading the next one early
+                if (on || i === (n + 1) % slides.length) s.querySelectorAll('img[loading="lazy"]').forEach(function (img) { img.loading = 'eager'; });
+            });
+            tabs.forEach(function (t, i) {
+                var on = i === n;
+                t.classList.toggle('is-on', on);
+                t.setAttribute('aria-selected', on ? 'true' : 'false');
+                if (on) { var b = t.querySelector('.sc-bar'); b.style.animation = 'none'; void b.offsetWidth; b.style.animation = ''; }
+            });
+            cur = n;
+            schedule();
+        }
+        function schedule() {
+            clearTimeout(timer);
+            if (REDUCED || paused) return;
+            timer = setTimeout(function () { go(cur + 1); }, TIME);
+        }
+        function pause(p) { paused = p; show.classList.toggle('is-paused', p); if (p) clearTimeout(timer); else schedule(); }
+        tabs.forEach(function (t, i) { t.addEventListener('click', function () { go(i); }); });
+        var stage = show.querySelector('.sc-stage');
+        stage.addEventListener('mouseenter', function () { pause(true); });
+        stage.addEventListener('mouseleave', function () { pause(false); });
+        show.addEventListener('focusin', function () { pause(true); });
+        show.addEventListener('focusout', function () { pause(false); });
+        document.addEventListener('visibilitychange', function () { if (document.hidden) clearTimeout(timer); else schedule(); });
+        // swipe on touch screens
+        var x0 = null;
+        stage.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+        stage.addEventListener('touchend', function (e) {
+            if (x0 === null) return;
+            var dx = e.changedTouches[0].clientX - x0; x0 = null;
+            if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1));
+        });
+        go(0);
+    })();
+
     /* ---------- Hero: mouse parallax on the sky layers ---------- */
     (function () {
         var hero = document.querySelector('.ix-hero');
@@ -435,10 +451,12 @@
         function closeMenu() {
             dropdown.classList.remove('open');
             toggle.setAttribute('aria-expanded', 'false');
+            toggle.setAttribute('aria-label', 'Open menu');
         }
         function openMenu() {
             dropdown.classList.add('open');
             toggle.setAttribute('aria-expanded', 'true');
+            toggle.setAttribute('aria-label', 'Close menu');
         }
 
         toggle.addEventListener('click', function (e) {
@@ -452,7 +470,10 @@
             if (!dropdown.contains(e.target) && e.target !== toggle) closeMenu();
         });
         document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape') closeMenu();
+            if (e.key === 'Escape' && dropdown.classList.contains('open')) {
+                closeMenu();
+                toggle.focus();
+            }
         });
         window.addEventListener('resize', function () {
             if (window.innerWidth > 760) closeMenu();

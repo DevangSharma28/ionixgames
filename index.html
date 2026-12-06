@@ -43,10 +43,7 @@
     <link rel="icon" type="image/png" href="LOGO/favicon.png">
     <link rel="apple-touch-icon" href="LOGO/apple-touch-icon.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500..900&display=swap">
+    <link rel="preload" href="vendor/fonts/lilitaone-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="ionix.css">
     <link rel="stylesheet" href="ionix-dive.css">
@@ -135,47 +132,62 @@
             <span class="dv-meter-z" id="dv-meter-z">Sky</span>
         </div>
 
-        <section id="hero" class="ix-hero" data-depth="120">
+        <section id="hero" class="ix-show" data-depth="120" aria-roledescription="carousel" aria-label="Our games">
 
-            <div class="ix-sky" aria-hidden="true">
-                <span class="ix-sun"></span>
-                <span class="ix-isle i1"></span>
-                <span class="ix-isle i2"></span>
-                <span class="ix-sea"></span>
-                <span class="ix-pad"></span>
-            </div>
-
-            <div id="ix-world" role="img" aria-label="A toon-style floating cargo port: a ship docks, cranes unload its containers onto trucks and gantries stack them in the yard. Tap it to collect coins."></div>
-
-            <div class="ix-hud" aria-hidden="true">
-                <span class="tl">Ionix Studio // Sys.Online</span>
-                <span class="tr"><span class="live">Building</span><br><span id="ix-clock">--:--:-- UTC</span></span>
-            </div>
-
-            <div class="container ix-hero-inner">
-
-                <div class="ix-kicker">
-                    <span class="hero-tag">Independent Game Studio</span>
-                    <span class="hero-tag hero-tag-alt">Web</span>
-                    <span class="hero-tag hero-tag-alt">Mobile</span>
+            <div class="container">
+                <div class="sc-intro">
+                    <h1>We build games <span class="accent">you can't put down.</span></h1>
+                    <p>iONiX Games · idle tycoon games for mobile and web</p>
                 </div>
 
-                <h1 class="ix-wordmark" aria-label="IONIX">
-                    <span class="ch" style="--i:0" aria-hidden="true">I</span><span class="ch o" style="--i:1" aria-hidden="true">O</span><span class="ch" style="--i:2" aria-hidden="true">N</span><span class="ch" style="--i:3" aria-hidden="true">I</span><span class="ch" style="--i:4" aria-hidden="true">X</span>
-                </h1>
-
-                <div class="ix-hero-row">
-                    <h2>We build games <span class="accent">you can't put down.</span></h2>
-                    <p>Small team, high voltage. Every title we ship is hand-crafted for game feel first, and every lesson goes into the next one.</p>
-                    <div class="hero-actions">
-                        <a href="games.html" class="btn btn-green">Play Our Games <span class="arrow">→</span></a>
-                        <a href="about.html" class="btn btn-outline">About Us</a>
-                    </div>
+                <div class="sc-stage">
+                    <article class="sc-slide g-port is-on" id="sc-port" role="group" aria-roledescription="slide" aria-label="1 of 4: Port Empire Cargo Tycoon">
+                        <picture class="sc-art"><source media="(max-width: 760px)" srcset="Games/web/port-empire-cargo-tycoon-clean-port-1.webp"><img src="Games/web/port-empire-cargo-tycoon-clean-land-1.webp" alt="Aerial view of a busy cargo port" width="1200" height="675" fetchpriority="high" decoding="async"></picture>
+                        <div class="sc-body">
+                            <h2><img class="sc-logo" src="Games/web/port-empire-cargo-tycoon-logo.webp" alt="Port Empire Cargo Tycoon" width="640" height="222" fetchpriority="high"></h2>
+                            <span class="ix-status"><img class="ui-ico" src="UIAtlas/web/live.webp" alt="" width="20" height="20">New &amp; Live · Free to play</span>
+                            <p>Run the docks — load cargo, upgrade ships, and grow a small harbor into a global port empire.</p>
+                            <div class="hero-actions"><a href="https://play.google.com/store/apps/details?id=com.ionixgames.portempire&amp;pcampaignid=web_share" class="btn btn-green" target="_blank" rel="noopener"><img class="ui-ico" src="UIAtlas/web/google-play.webp" alt="" width="20" height="20">Play Free <span class="arrow">→</span></a><a href="port-empire-cargo-tycoon.html" class="btn btn-outline">Game Details</a></div>
+                        </div>
+                    </article>
+                    <article class="sc-slide g-bakery" id="sc-bakery" role="group" aria-roledescription="slide" aria-label="2 of 4: Idle Bakery Cafe" aria-hidden="true">
+                        <picture class="sc-art"><source media="(max-width: 760px)" srcset="Games/web/idle-bakery-cafe-port-clean.webp"><img src="Games/web/idle-bakery-cafe-art.webp" alt="A busy bakery cafe with a drive-through window" width="1100" height="619" loading="lazy" decoding="async"></picture>
+                        <div class="sc-body">
+                            <h2><img class="sc-logo" src="Games/web/idle-bakery-cafe-logo.webp" alt="Idle Bakery Cafe" width="520" height="264" loading="lazy"></h2>
+                            <span class="ix-status"><img class="ui-ico" src="UIAtlas/web/live.webp" alt="" width="20" height="20">Live · Google Play &amp; CrazyGames</span>
+                            <p>Bake, serve, and expand your cozy cafe into the busiest bakery in town.</p>
+                            <div class="hero-actions"><a href="https://play.google.com/store/apps/details?id=com.ionixgames.idlebakerycafe" class="btn btn-green" target="_blank" rel="noopener"><img class="ui-ico" src="UIAtlas/web/google-play.webp" alt="" width="20" height="20">Play Free <span class="arrow">→</span></a><a href="idle-bakery-cafe.html" class="btn btn-outline">Game Details</a></div>
+                        </div>
+                    </article>
+                    <article class="sc-slide g-juice" id="sc-juice" role="group" aria-roledescription="slide" aria-label="3 of 4: Juice King Tycoon" aria-hidden="true">
+                        <picture class="sc-art"><source media="(max-width: 760px)" srcset="Games/web/juice-king-tycoon-key-2.webp"><img src="Games/web/juice-king-tycoon-art.webp" alt="A tropical juice farm by the sea" width="1100" height="619" loading="lazy" decoding="async"></picture>
+                        <div class="sc-body">
+                            <h2><img class="sc-logo" src="Games/web/juice-king-tycoon-logo.webp" alt="Juice King Tycoon" width="520" height="260" loading="lazy"></h2>
+                            <span class="ix-status"><img class="ui-ico" src="UIAtlas/web/live.webp" alt="" width="20" height="20">Live · Free to play</span>
+                            <p>Squeeze, sell, upgrade — grow a single stand into a juice empire.</p>
+                            <div class="hero-actions"><a href="https://play.google.com/store/apps/details?id=com.ionixgames.juicekingtycoon" class="btn btn-green" target="_blank" rel="noopener"><img class="ui-ico" src="UIAtlas/web/google-play.webp" alt="" width="20" height="20">Play Free <span class="arrow">→</span></a><a href="juice-king-tycoon.html" class="btn btn-outline">Game Details</a></div>
+                        </div>
+                    </article>
+                    <article class="sc-slide g-harbor" id="sc-harbor" role="group" aria-roledescription="slide" aria-label="4 of 4: Harbor King" aria-hidden="true">
+                        <picture class="sc-art"><source media="(max-width: 760px)" srcset="Games/web/harbor-king-port.webp"><img src="Games/web/harbor-king-art.webp" alt="A fisherman in a rowboat off a sunny island harbor" width="1100" height="619" loading="lazy" decoding="async"></picture>
+                        <div class="sc-body">
+                            <h2><img class="sc-logo" src="Games/web/harbor-king-logo.webp" alt="Harbor King" width="640" height="237" loading="lazy"></h2>
+                            <span class="ix-status"><img class="ui-ico" src="UIAtlas/web/hourglass.webp" alt="" width="20" height="20">Coming Soon · Google Play</span>
+                            <p>Reel in the catch and grow a sleepy island harbor into a bustling fishing town.</p>
+                            <div class="hero-actions"><a href="contact.html?subject=Harbor%20King%20launch" class="btn btn-green">Get Launch News <span class="arrow">→</span></a><a href="harbor-king.html" class="btn btn-outline">Game Details</a></div>
+                        </div>
+                    </article>
                 </div>
 
+                <div class="sc-tabs" role="tablist" aria-label="Choose a game">
+                    <button type="button" class="sc-tab is-on" role="tab" aria-controls="sc-port" aria-selected="true"><img src="Games/web/port-empire-cargo-tycoon-icon.webp" alt="" width="48" height="48" loading="lazy"><span>Port Empire Cargo Tycoon</span><i class="sc-bar"></i></button>
+                    <button type="button" class="sc-tab" role="tab" aria-controls="sc-bakery" aria-selected="false"><img src="Games/web/idle-bakery-cafe-icon.webp" alt="" width="48" height="48" loading="lazy"><span>Idle Bakery Cafe</span><i class="sc-bar"></i></button>
+                    <button type="button" class="sc-tab" role="tab" aria-controls="sc-juice" aria-selected="false"><img src="Games/web/juice-king-tycoon-icon.webp" alt="" width="48" height="48" loading="lazy"><span>Juice King Tycoon</span><i class="sc-bar"></i></button>
+                    <button type="button" class="sc-tab" role="tab" aria-controls="sc-harbor" aria-selected="false"><img src="Games/web/harbor-king-icon.webp" alt="" width="48" height="48" loading="lazy"><span>Harbor King</span><i class="sc-bar"></i></button>
+                </div>
             </div>
 
-            <a href="#dive-under" class="dv-cue">Scroll to dive</a>
+            <a href="#dive-under" class="dv-cue"><img src="Games/web/dive-sub.webp" alt="" width="58" height="45">Launch the dive</a>
 
         </section>
 
@@ -189,14 +201,22 @@
                 <span>Games live / in dev</span>
             </div>
             <div class="hero-metric">
-                <h3 data-count="2" data-prefix="" data-suffix="+">0+</h3>
+                <h3 data-count="2" data-prefix="" data-suffix="+">2+</h3>
                 <span>Years building worlds</span>
             </div>
             <div class="hero-metric">
-                <h3 data-count="2" data-prefix="" data-suffix="">0</h3>
+                <h3 data-count="2" data-prefix="" data-suffix="">2</h3>
                 <span>Platforms — Mobile · Web</span>
             </div>
         </div>
+
+        <nav class="dv-route container" aria-label="Dive stops">
+            <span class="dv-route-title">Dive stops</span>
+            <a href="#featured"><span>Surface</span>Featured game</a>
+            <a href="#featured-games"><span>−40 m</span>The lineup</a>
+            <a href="#feel-lab"><span>−180 m</span>Coin challenge</a>
+            <a href="#echo-reef"><span>−260 m</span>Echo Reef</a>
+        </nav>
 
         <!-- FEATURED GAME -->
         <section id="featured" data-depth="0">
@@ -240,6 +260,7 @@
             <div class="dv-stage">
                 <div class="dv-water" aria-hidden="true">
                     <span class="dv-buoy"></span>
+                    <img class="dv-descending-sub" src="Games/web/dive-sub.webp" alt="" width="480" height="376" loading="lazy">
                     <span class="dv-bub" style="--x:12%;--s:18px;--d:0s"></span>
                     <span class="dv-bub" style="--x:27%;--s:10px;--d:.8s"></span>
                     <span class="dv-bub" style="--x:44%;--s:26px;--d:.3s"></span>
@@ -251,6 +272,7 @@
                     <span class="dv-kicker">Our story _</span>
                     <p id="dv-story">Every game we make starts small: a juice stand, a cafe, a harbor. We keep digging until it's impossible to put down, and everything we learn on the way down goes into <mark>the next game</mark>.</p>
                     <a href="about.html" class="dv-more">More about us <span aria-hidden="true">→</span></a>
+                    <a href="#echo-reef" class="dv-more dv-reef-link">Follow the sub to Echo Reef</a>
                 </div>
             </div>
         </section>
@@ -315,16 +337,16 @@
                             <span class="ix-card-plats"><span>Google Play</span><span>CrazyGames</span></span>
                         </span>
                     </a>
-                    <a href="games.html" class="ix-card is-soon">
+                    <a href="harbor-king.html" class="ix-card is-soon">
                         <span class="ix-card-art">
-                            <img class="ix-card-bg" src="Games/web/coming-soon-art-800.webp" alt="" width="800" height="450" loading="lazy" decoding="async">
-                            
+                            <img class="ix-card-bg" src="Games/web/harbor-king-art-800.webp" alt="" width="800" height="450" loading="lazy" decoding="async">
+                            <img class="ix-card-logo" src="Games/web/harbor-king-logo.webp" alt="" width="640" height="237" loading="lazy" decoding="async">
                             <span class="ix-card-ribbon">Coming Soon</span>
                         </span>
                         <span class="ix-card-body">
-                            <h3>Fishing King Tycoon</h3>
-                            <p>Cast, catch and upgrade from a lone boat to king of the seas.</p>
-                            <span class="ix-card-plats"><span>In development</span></span>
+                            <h3>Harbor King</h3>
+                            <p>Reel in the catch and grow a sleepy island harbor into a bustling fishing town.</p>
+                            <span class="ix-card-plats"><span>Google Play · coming soon</span></span>
                         </span>
                     </a>
                 </div>
@@ -332,8 +354,8 @@
                     <button type="button" class="btn btn-small dv-prev" aria-label="Previous game">‹ Prev</button>
                     <span class="dv-dots"></span>
                     <button type="button" class="btn btn-small dv-next" aria-label="Next game">Next ›</button>
-                    <span class="sr-only" aria-live="polite" id="dv-car-live"></span>
                 </div>
+                <p class="dv-selection" id="dv-car-live" aria-live="polite" hidden></p>
                 <p class="dv-all">
                     <a href="games.html" class="btn btn-outline">All Games <span class="arrow">→</span></a>
                 </p>
@@ -354,6 +376,12 @@
                         <li>Combo window <b>900 ms</b></li>
                         <li>Built with <b>Vanilla JS</b></li>
                     </ul>
+                    <details class="lab-notes">
+                        <summary>Under the hood</summary>
+                        <p>Land a second tap within 900 ms and it earns 15 points. Keep the streak going and each tap earns 5 more, up to 50.</p>
+                        <label><input id="demo-effects" type="checkbox" checked> Coin effects</label>
+                        <p>Compare a round with and without the burst, shake and coin sound. Both use the same scoring.</p>
+                    </details>
                 </div>
                 <div class="hero-visual">
                     <div class="phone-frame">
@@ -366,17 +394,76 @@
                             <div class="demo-score">SCORE <strong id="demo-score-val">0</strong></div>
                             <div class="demo-combo" id="demo-combo"></div>
                             <div class="demo-stage" id="demo-stage"></div>
-                            <div class="demo-end" id="demo-end">
-                                <span class="demo-end-label">ROUND OVER</span>
-                                <h3 id="demo-end-score">0</h3>
-                                <span class="demo-end-sub">coins collected</span>
-                                <button class="demo-replay" id="demo-replay">REPLAY</button>
+                            <div class="demo-end demo-end-show" id="demo-end">
+                                <span class="demo-end-label">COIN CHALLENGE</span>
+                                <h3 id="demo-end-score">Ready?</h3>
+                                <span class="demo-end-sub">12 seconds on the clock</span>
+                                <span class="demo-best" id="demo-best" hidden></span>
+                                <button class="demo-replay" id="demo-replay" type="button">Start round</button>
                             </div>
                         </div>
                     </div>
                     <p class="phone-caption">Tap the coins before the timer runs out.</p>
                 </div>
             </div>
+        </section>
+
+        <section id="echo-reef" data-depth="-260" aria-labelledby="reef-title">
+            <div class="reef-window container">
+                <div class="reef-view">
+                    <img class="reef-backdrop" src="Games/web/dive-trench.webp" width="1400" height="788" loading="lazy" alt="Blue light falls into a basalt canyon fringed with glowing coral.">
+                    <div class="reef-heading">
+                        <span class="reef-depth">−260 m · Midnight zone</span>
+                        <h2 id="reef-title">Echo <em>Reef</em></h2>
+                    </div>
+                    <div class="reef-light" aria-hidden="true"></div>
+                    <div class="reef-soundwave" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <img class="reef-pilot" src="Games/web/dive-sub.webp" alt="" loading="lazy" width="480" height="376">
+                    <div class="reef-wildlife" aria-hidden="true">
+                        <img class="reef-animal" data-animal="ray" src="Games/web/dive-ray.webp" width="670" height="310" alt="" loading="lazy">
+                        <img class="reef-animal" data-animal="glassbell" src="Games/web/dive-glassbell.webp" width="535" height="360" alt="" loading="lazy">
+                        <img class="reef-animal" data-animal="starback" src="Games/web/dive-starback.webp" width="820" height="407" alt="" loading="lazy">
+                    </div>
+                    <div class="reef-echoes" id="reef-echoes" role="group" aria-label="Returning sonar signals" hidden>
+                        <button type="button" data-echo="ray" aria-label="Investigate the reef echo"><i></i><span>Reef</span></button>
+                        <button type="button" data-echo="glassbell" aria-label="Investigate the current echo"><i></i><span>Current</span></button>
+                        <button type="button" data-echo="starback" aria-label="Investigate the trench echo"><i></i><span>Trench</span></button>
+                    </div>
+                </div>
+                <div class="reef-deck" hidden>
+                    <button class="reef-ping" type="button" id="reef-ping" aria-controls="reef-echoes" aria-expanded="false"><i aria-hidden="true"></i><span>Ping sonar</span></button>
+                    <div class="reef-report" role="status" aria-atomic="true">
+                        <strong id="reef-name">Listen to the deep.</strong>
+                        <p id="reef-note">Send a pulse, then investigate an echo.</p>
+                    </div>
+                    <div class="reef-log" role="group" aria-label="Your discovery log">
+                        <span>Field log <b id="reef-count">0 / 3</b></span>
+                        <div class="reef-slots">
+                            <button type="button" data-record="ray" aria-label="Undiscovered reef echo" disabled>?</button>
+                            <button type="button" data-record="glassbell" aria-label="Undiscovered current echo" disabled>?</button>
+                            <button type="button" data-record="starback" aria-label="Undiscovered trench echo" disabled>?</button>
+                        </div>
+                        <button type="button" class="reef-finale" hidden>Light up the reef</button>
+                    </div>
+                </div>
+                <noscript><p class="reef-static">A lantern ray glides past the research sub. Enable JavaScript to explore the other sonar echoes.</p></noscript>
+            </div>
+        </section>
+
+        <section id="studio-sketchbook" data-depth="-340" aria-labelledby="sketchbook-title">
+            <article class="sketch-spread container">
+                <div class="sketch-text">
+                    <span class="sketch-label">Studio sketchbook</span>
+                    <h2 id="sketchbook-title">Harbor<br><em>King</em></h2>
+                    <p>It starts with one boat. Before the first upgrade, before a fleet fills the harbour, what makes that first catch worth another cast?</p>
+                    <p class="sketch-margin">Coming soon to Google Play.</p>
+                    <a class="sketch-link" href="harbor-king.html">See Harbor King <span aria-hidden="true">↗</span></a>
+                </div>
+                <figure class="sketch-art">
+                    <img src="Games/web/harbor-king-art-800.webp" alt="Harbor King key art — a fisherman in a rowboat off a sunny island harbor" width="800" height="450" loading="lazy">
+                    <figcaption>Harbor King · Key art</figcaption>
+                </figure>
+            </article>
         </section>
 
         <!-- CTA -->
@@ -446,6 +533,7 @@
             var endScore = document.getElementById('demo-end-score');
             var replayBtn = document.getElementById('demo-replay');
             var screen = document.getElementById('playable-demo');
+            var effects = document.getElementById('demo-effects');
             if (!stage || !scoreVal) return;
 
             var ROUND_MS = 12000;
@@ -453,6 +541,13 @@
             var confettiColors = ['#A6E04B', '#F9B548', '#7C5CFF', '#FFFFFF'];
 
             var score = 0, combo = 0, lastTapAt = 0, coins = [], timerStart = null, rafId = null, running = false;
+            var best = 0, bestLabel = document.getElementById('demo-best');
+            function showBest() {
+                try { best = Math.max(best, Number(localStorage.getItem('ix-feel-best')) || 0); } catch (e) {}
+                bestLabel.hidden = best <= 0;
+                bestLabel.textContent = 'Personal best · ' + best;
+            }
+            showBest();
 
             function burstConfetti(x, y) {
                 if (REDUCED_MOTION) return;
@@ -482,7 +577,7 @@
                 comboEl.classList.add('demo-combo-pop');
             }
             function onCoinTap(coin) {
-                if (!running) return;
+                if (!running || coin.classList.contains('demo-coin-pop')) return;
                 var now = performance.now();
                 combo = (now - lastTapAt < 900) ? combo + 1 : 1;
                 lastTapAt = now;
@@ -490,12 +585,12 @@
                 score += gained;
                 scoreVal.textContent = score;
                 if (combo > 1) showCombo('COMBO x' + combo);
-                if (window.ixSfx) ixSfx('coin', combo); // pitch climbs with the combo (only if sound is on)
+                if (effects.checked && window.ixSfx) ixSfx('coin', combo);
                 coin.classList.add('demo-coin-pop');
                 var r = coin.getBoundingClientRect();
                 var sr = screen.getBoundingClientRect();
-                burstConfetti(r.left - sr.left + r.width / 2, r.top - sr.top + r.height / 2);
-                if (screen && !REDUCED_MOTION) {
+                if (effects.checked && !REDUCED_MOTION) {
+                    burstConfetti(r.left - sr.left + r.width / 2, r.top - sr.top + r.height / 2);
                     screen.classList.remove('shake');
                     void screen.offsetWidth;
                     screen.classList.add('shake');
@@ -506,7 +601,9 @@
                 }, 150);
             }
             function spawnCoin() {
-                var coin = document.createElement('div');
+                var coin = document.createElement('button');
+                coin.type = 'button';
+                coin.setAttribute('aria-label', 'Collect coin');
                 coin.className = 'demo-coin';
                 coin.textContent = '\u25CF';
                 placeCoin(coin);
@@ -524,6 +621,7 @@
                 rafId = requestAnimationFrame(tick);
             }
             function startRound() {
+                if (running) return;
                 running = true; score = 0; combo = 0; lastTapAt = 0; timerStart = null;
                 scoreVal.textContent = '0';
                 if (comboEl) comboEl.textContent = '';
@@ -532,21 +630,27 @@
                 coins.forEach(function (c) {c.remove();});
                 coins = [];
                 for (var i = 0; i < COIN_COUNT; i++) spawnCoin();
-                if (REDUCED_MOTION) {
-                    if (timerFill) timerFill.style.width = '0%';
-                    setTimeout(endRound, 50);
-                    return;
-                }
+                coins[0].focus({preventScroll: true});
                 rafId = requestAnimationFrame(tick);
             }
             function endRound() {
                 running = false;
+                var returnFocus = stage.contains(document.activeElement);
                 if (rafId) cancelAnimationFrame(rafId);
                 coins.forEach(function (c) {c.remove();});
                 coins = [];
                 if (endScore) endScore.textContent = score;
                 if (endPanel) endPanel.classList.add('demo-end-show');
-                // Rounds auto-start on load: only count rounds someone actually played
+                endPanel.querySelector('.demo-end-label').textContent = 'Round over';
+                endPanel.querySelector('.demo-end-sub').textContent = 'points earned';
+                replayBtn.textContent = 'Play again';
+                showBest();
+                if (score > best) {
+                    best = score;
+                    try { localStorage.setItem('ix-feel-best', String(best)); } catch (e) {}
+                    showBest();
+                }
+                if (returnFocus) replayBtn.focus({preventScroll: true});
                 if (score > 0 && window.ixTrack) ixTrack('feel_lab_round', {score: score});
             }
             if (replayBtn) {
@@ -555,7 +659,6 @@
                     startRound();
                 });
             }
-            startRound();
         })();
 
         /* ---------- Count-up hero metrics ---------- */
@@ -612,14 +715,6 @@
 
     <script src="ionix.js" defer></script>
     <script src="ionix-dive.js" defer></script>
-    <script>
-        // 3D port loads after the page is usable, so it never delays first paint or taps
-        window.addEventListener('load', function () {
-            function add(src, done) { var s = document.createElement('script'); s.src = src; s.onload = s.onerror = done; document.body.appendChild(s); }
-            function go() { add('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js', function () { add('ionix-island.js'); }); }
-            'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 1200 }) : setTimeout(go, 200);
-        });
-    </script>
 
 </body>
 

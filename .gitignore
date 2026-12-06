@@ -75,4 +75,5 @@ out/
 .yarn/install-state.gz
 .pnp.*
 .superpowers/
+/presskit/
 
